@@ -2,7 +2,6 @@
 set -Eeuo pipefail
 
 install_dir="${LOLTK_INSTALL_DIR:-/opt/loltk}"
-repo="https://github.com/j1dreamer/loltk.git"
 branch="main"
 archive="https://codeload.github.com/j1dreamer/loltk/tar.gz/refs/heads/${branch}"
 tmp="$(mktemp -d)"
@@ -35,7 +34,7 @@ elif [[ -f "$install_dir/backend/.env.example" ]]; then
   install -m 0600 "$install_dir/backend/.env.example" "$install_dir/backend/.env"
   echo "Created ${install_dir}/backend/.env. Edit database credentials and PUBLIC_BASE_URL, then rerun:"
   echo "  sudoedit ${install_dir}/backend/.env"
-  echo "  sudo ${install_dir}/deploy.sh"
+  echo "  sudo bash ${install_dir}/deploy.sh"
   exit 0
 fi
 
