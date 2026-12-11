@@ -1,1 +1,244 @@
-PD9waHAKZGVjbGFyZShzdHJpY3RfdHlwZXM9MSk7Cgppbmlfc2V0KCdkaXNwbGF5X2Vycm9ycycsICcwJyk7CmhlYWRlcignQ29udGVudC1UeXBlOiB0ZXh0L3BsYWluOyBjaGFyc2V0PXV0Zi04Jyk7CmhlYWRlcignQ2FjaGUtQ29udHJvbDogbm8tc3RvcmUsIG1heC1hZ2U9MCcpOwpoZWFkZXIoJ1ByYWdtYTogbm8tY2FjaGUnKTsKCmZ1bmN0aW9uIHJlcGx5KHN0cmluZyAkYm9keSwgaW50ICRzdGF0dXMgPSAyMDApOiBuZXZlcgp7CiAgICBodHRwX3Jlc3BvbnNlX2NvZGUoJHN0YXR1cyk7CiAgICBlY2hvICRib2R5OwogICAgZXhpdDsKfQoKZnVuY3Rpb24gZXJyb3JSZXBseShpbnQgJGNvZGUsIGludCAkc3RhdHVzID0gMjAwKTogbmV2ZXIKewogICAgcmVwbHkoImVycm9yPXskY29kZX07XG4iLCAkc3RhdHVzKTsKfQoKZnVuY3Rpb24gcmVxdWlyZWRFbnYoc3RyaW5nICRuYW1lKTogc3RyaW5nCnsKICAgICR2YWx1ZSA9IGdldGVudigkbmFtZSk7CiAgICBpZiAoJHZhbHVlID09PSBmYWxzZSB8fCAkdmFsdWUgPT09ICcnKSB7CiAgICAgICAgdGhyb3cgbmV3IFJ1bnRpbWVFeGNlcHRpb24oJ3NlcnZpY2UgY29uZmlndXJhdGlvbiB1bmF2YWlsYWJsZScpOwogICAgfQogICAgcmV0dXJuICR2YWx1ZTsKfQoKZnVuY3Rpb24gb3BlbkF1dGhEYigpOiBQRE8KewogICAgJHBhdGggPSBnZXRlbnYoJ0FVVEhfREJfUEFUSCcpID86ICcvdmFyL2xpYi90dHl4LWF1dGgvYWNjb3VudHMuc3FsaXRlJzsKICAgICRkaXJlY3RvcnkgPSBkaXJuYW1lKCRwYXRoKTsKICAgIGlmICghaXNfZGlyKCRkaXJlY3RvcnkpICYmICFta2RpcigkZGlyZWN0b3J5LCAwNzAwLCB0cnVlKSAmJiAhaXNfZGlyKCRkaXJlY3RvcnkpKSB7CiAgICAgICAgdGhyb3cgbmV3IFJ1bnRpbWVFeGNlcHRpb24oJ2F1dGggc3RvcmUgdW5hdmFpbGFibGUnKTsKICAgIH0KICAgICRkYiA9IG5ldyBQRE8oJ3NxbGl0ZTonIC4gJHBhdGgsIG51bGwsIG51bGwsIFtQRE86OkFUVFJfRVJSTU9ERSA9PiBQRE86OkVSUk1PREVfRVhDRVBUSU9OXSk7CiAgICAkZGItPmV4ZWMoJ1BSQUdNQSBqb3VybmFsX21vZGU9V0FMJyk7CiAgICAkZGItPmV4ZWMoJ1BSQUdNQSBidXN5X3RpbWVvdXQ9NTAwMCcpOwogICAgJGRiLT5leGVjKCdDUkVBVEUgVEFCTEUgSUYgTk9UIEVYSVNUUyBhdXRoX2FjY291bnRzICgKICAgICAgICB1c2VybmFtZSBURVhUIFBSSU1BUlkgS0VZIENPTExBVEUgTk9DQVNFLAogICAgICAgIHBhc3N3b3JkX2hhc2ggVEVYVCBOT1QgTlVMTCwKICAgICAgICBjcmVhdGVkX2F0IElOVEVHRVIgTk9UIE5VTEwsCiAgICAgICAgZGlzYWJsZWQgSU5URUdFUiBOT1QgTlVMTCBERUZBVUxUIDAKICAgICknKTsKICAgICRkYi0+ZXhlYygnQ1JFQVRFIFRBQkxFIElGIE5PVCBFWElTVFMgYXV0aF9zZXNzaW9ucyAoCiAgICAgICAgdG9rZW5faGFzaCBURVhUIFBSSU1BUlkgS0VZLAogICAgICAgIHVzZXJuYW1lIFRFWFQgTk9UIE5VTEwsCiAgICAgICAgY2VudGVyX3R5cGUgVEVYVCBOT1QgTlVMTCwKICAgICAgICBleHBpcmVzX2F0IElOVEVHRVIgTk9UIE5VTEwKICAgICknKTsKICAgICRkYi0+ZXhlYygnQ1JFQVRFIFRBQkxFIElGIE5PVCBFWElTVFMgcmF0ZV93aW5kb3dzICgKICAgICAgICBidWNrZXQgVEVYVCBOT1QgTlVMTCwKICAgICAgICB3aW5kb3dfc3RhcnQgSU5URUdFUiBOT1QgTlVMTCwKICAgICAgICBoaXRzIElOVEVHRVIgTk9UIE5VTEwsCiAgICAgICAgUFJJTUFSWSBLRVkgKGJ1Y2tldCwgd2luZG93X3N0YXJ0KQogICAgKScpOwogICAgcmV0dXJuICRkYjsKfQoKZnVuY3Rpb24gcmF0ZUxpbWl0KFBETyAkZGIsIHN0cmluZyAkb3BlcmF0aW9uKTogdm9pZAp7CiAgICAkaXAgPSAkX1NFUlZFUlsnUkVNT1RFX0FERFInXSA/PyAndW5rbm93bic7CiAgICAkYnVja2V0ID0gaGFzaCgnc2hhMjU2JywgJG9wZXJhdGlvbiAuICJcMCIgLiAkaXApOwogICAgJHdpbmRvdyA9IGludGRpdih0aW1lKCksIDYwKSAqIDYwOwogICAgJGRiLT5wcmVwYXJlKCdERUxFVEUgRlJPTSByYXRlX3dpbmRvd3MgV0hFUkUgd2luZG93X3N0YXJ0IDwgPycpLT5leGVjdXRlKFskd2luZG93IC0gMzYwMF0pOwogICAgJGRiLT5wcmVwYXJlKCdJTlNFUlQgSU5UTyByYXRlX3dpbmRvd3MoYnVja2V0LCB3aW5kb3dfc3RhcnQsIGhpdHMpIFZBTFVFUyg/LCA/LCAxKQogICAgICAgIE9OIENPTkZMSUNUKGJ1Y2tldCwgd2luZG93X3N0YXJ0KSBETyBVUERBVEUgU0VUIGhpdHMgPSBoaXRzICsgMScpLT5leGVjdXRlKFskYnVja2V0LCAkd2luZG93XSk7CiAgICAkc3RtdCA9ICRkYi0+cHJlcGFyZSgnU0VMRUNUIGhpdHMgRlJPTSByYXRlX3dpbmRvd3MgV0hFUkUgYnVja2V0ID0gPyBBTkQgd2luZG93X3N0YXJ0ID0gPycpOwogICAgJHN0bXQtPmV4ZWN1dGUoWyRidWNrZXQsICR3aW5kb3ddKTsKICAgIGlmICgoaW50KSRzdG10LT5mZXRjaENvbHVtbigpID4gMjApIHsKICAgICAgICBlcnJvclJlcGx5KDQsIDQyOSk7CiAgICB9Cn0KCmZ1bmN0aW9uIG5vcm1hbGl6ZVVzZXIoc3RyaW5nICR2YWx1ZSk6ID9zdHJpbmcKewogICAgJHZhbHVlID0gc3RydG9sb3dlcih0cmltKCR2YWx1ZSkpOwogICAgcmV0dXJuIHByZWdfbWF0Y2goJy9cQVthLXowLTlfLi1dezMsMzJ9XHovJywgJHZhbHVlKSA9PT0gMSA/ICR2YWx1ZSA6IG51bGw7Cn0KCmZ1bmN0aW9uIHZhbGlkQ2VudGVyKHN0cmluZyAkdmFsdWUpOiBib29sCnsKICAgIHJldHVybiBwcmVnX21hdGNoKCcvXEFbYS16QS1aMC05Xy4tXXsxLDQwfVx6LycsICR2YWx1ZSkgPT09IDE7Cn0KCmZ1bmN0aW9uIGNyZWF0ZUFjY291bnQoUERPICRkYiwgc3RyaW5nICR1c2VybmFtZSwgc3RyaW5nICRwYXNzd29yZCk6IGJvb2wKewogICAgaWYgKHN0cmxlbigkcGFzc3dvcmQpIDwgNiB8fCBzdHJsZW4oJHBhc3N3b3JkKSA+IDcyKSB7CiAgICAgICAgcmV0dXJuIGZhbHNlOwogICAgfQogICAgdHJ5IHsKICAgICAgICAkc3RtdCA9ICRkYi0+cHJlcGFyZSgnSU5TRVJUIElOVE8gYXV0aF9hY2NvdW50cyh1c2VybmFtZSwgcGFzc3dvcmRfaGFzaCwgY3JlYXRlZF9hdCkgVkFMVUVTKD8sID8sID8pJyk7CiAgICAgICAgJHN0bXQtPmV4ZWN1dGUoWyR1c2VybmFtZSwgcGFzc3dvcmRfaGFzaCgkcGFzc3dvcmQsIFBBU1NXT1JEX0RFRkFVTFQpLCB0aW1lKCldKTsKICAgICAgICByZXR1cm4gdHJ1ZTsKICAgIH0gY2F0Y2ggKFBET0V4Y2VwdGlvbiAkZSkgewogICAgICAgIC8vIFNRTGl0ZSByZXBvcnRzIFVOSVFVRSB2aW9sYXRpb25zIHdpdGggU1FMU1RBVEUgMjMwMDAgaW4gc29tZSBQRE8KICAgICAgICAvLyBidWlsZHMgYW5kIHRoZSBkcml2ZXItc3BlY2lmaWMgY29kZS9tZXNzYWdlIGluIG90aGVycy4KICAgICAgICBpZiAoKHN0cmluZykkZS0+Z2V0Q29kZSgpID09PSAnMjMwMDAnIHx8IHN0cl9jb250YWlucygkZS0+Z2V0TWVzc2FnZSgpLCAnVU5JUVVFIGNvbnN0cmFpbnQgZmFpbGVkJykpIHsKICAgICAgICAgICAgcmV0dXJuIGZhbHNlOwogICAgICAgIH0KICAgICAgICB0aHJvdyAkZTsKICAgIH0KfQoKZnVuY3Rpb24gaXNzdWVTZXNzaW9uKFBETyAkZGIsIHN0cmluZyAkdXNlcm5hbWUsIHN0cmluZyAkY2VudGVyKTogc3RyaW5nCnsKICAgICR0b2tlbiA9IHJ0cmltKHN0cnRyKGJhc2U2NF9lbmNvZGUocmFuZG9tX2J5dGVzKDMyKSksICcrLycsICctXycpLCAnPScpOwogICAgJHN0bXQgPSAkZGItPnByZXBhcmUoJ0lOU0VSVCBJTlRPIGF1dGhfc2Vzc2lvbnModG9rZW5faGFzaCwgdXNlcm5hbWUsIGNlbnRlcl90eXBlLCBleHBpcmVzX2F0KSBWQUxVRVMoPywgPywgPywgPyknKTsKICAgICRzdG10LT5leGVjdXRlKFtoYXNoKCdzaGEyNTYnLCAkdG9rZW4pLCAkdXNlcm5hbWUsICRjZW50ZXIsIHRpbWUoKSArIDYwMF0pOwogICAgcmV0dXJuICR0b2tlbjsKfQoKZnVuY3Rpb24gc3luY0dhbWVBY2NvdW50KHN0cmluZyAkdXNlcm5hbWUsIHN0cmluZyAkcHVzaElkKTogYXJyYXkKewogICAgJGhvc3QgPSByZXF1aXJlZEVudignR0FNRV9EQl9IT1NUJyk7CiAgICAkcG9ydCA9IGdldGVudignR0FNRV9EQl9QT1JUJykgPzogJzMzMDYnOwogICAgJGRhdGFiYXNlID0gZ2V0ZW52KCdHQU1FX0RCX05BTUUnKSA/OiAnaHBfYWNjb3VudF9oZWFkJzsKICAgIGlmICghcHJlZ19tYXRjaCgnL1xBW2EtekEtWjAtOV9dK1x6LycsICRkYXRhYmFzZSkgfHwgIWN0eXBlX2RpZ2l0KCRwb3J0KSB8fCAoaW50KSRwb3J0IDwgMSB8fCAoaW50KSRwb3J0ID4gNjU1MzUpIHsKICAgICAgICB0aHJvdyBuZXcgUnVudGltZUV4Y2VwdGlvbignZ2FtZSBkYXRhYmFzZSBjb25maWd1cmF0aW9uIHVuYXZhaWxhYmxlJyk7CiAgICB9CiAgICAkZHNuID0gIm15c3FsOmhvc3Q9eyRob3N0fTtwb3J0PXskcG9ydH07ZGJuYW1lPXskZGF0YWJhc2V9O2NoYXJzZXQ9dXRmOG1iNCI7CiAgICAkZ2FtZURiID0gbmV3IFBETygkZHNuLCByZXF1aXJlZEVudignR0FNRV9EQl9VU0VSJyksIHJlcXVpcmVkRW52KCdHQU1FX0RCX1BBU1NXT1JEJyksIFsKICAgICAgICBQRE86OkFUVFJfRVJSTU9ERSA9PiBQRE86OkVSUk1PREVfRVhDRVBUSU9OLAogICAgICAgIFBETzo6QVRUUl9FTVVMQVRFX1BSRVBBUkVTID0+IGZhbHNlLAogICAgICAgIFBETzo6QVRUUl9USU1FT1VUID0+IDUsCiAgICBdKTsKICAgICRnYW1lQWNjb3VudCA9ICR1c2VybmFtZSAuICdAQGt0JzsKICAgICRnYW1lUGFzc3dvcmQgPSBiaW4yaGV4KHJhbmRvbV9ieXRlcygxNikpOwogICAgJHNxbCA9ICdJTlNFUlQgSU5UTyB0X21hbGxfYWNjb3VudCAoQUNDT1VOVCwgUEFTU1dPUkQsIFBPSU5ULCBCT05VUywgQ1JFQVRFVElNRSwgREVWSUNFSUQpCiAgICAgICAgICAgIFZBTFVFUyAoPywgPywgMCwgMCwgTk9XKCksID8pCiAgICAgICAgICAgIE9OIERVUExJQ0FURSBLRVkgVVBEQVRFIFBBU1NXT1JEID0gVkFMVUVTKFBBU1NXT1JEKSwgREVWSUNFSUQgPSBWQUxVRVMoREVWSUNFSUQpJzsKICAgICRzdG10ID0gJGdhbWVEYi0+cHJlcGFyZSgkc3FsKTsKICAgICRzdG10LT5leGVjdXRlKFskZ2FtZUFjY291bnQsIG1kNSgkZ2FtZVBhc3N3b3JkKSwgJHB1c2hJZF0pOwogICAgcmV0dXJuIFskZ2FtZUFjY291bnQsICRnYW1lUGFzc3dvcmRdOwp9Cgp0cnkgewogICAgaWYgKCgkX1NFUlZFUlsnUkVRVUVTVF9NRVRIT0QnXSA/PyAnJykgIT09ICdHRVQnKSB7CiAgICAgICAgZXJyb3JSZXBseSgxLCA0MDUpOwogICAgfQogICAgJHR5cGUgPSAoc3RyaW5nKSgkX0dFVFsndHlwZSddID8/ICcnKTsKICAgICRjZW50ZXIgPSAoc3RyaW5nKSgkX0dFVFsnY2VudGVyVHlwZSddID8/ICcnKTsKICAgIGlmICgkdHlwZSA9PT0gJycgfHwgIXZhbGlkQ2VudGVyKCRjZW50ZXIpKSB7CiAgICAgICAgZXJyb3JSZXBseSgxLCA0MDApOwogICAgfQogICAgJGRiID0gb3BlbkF1dGhEYigpOwoKICAgIGlmICgkdHlwZSA9PT0gJ3JlcXVlc3RfcmVnaXN0JykgewogICAgICAgIHJhdGVMaW1pdCgkZGIsICR0eXBlKTsKICAgICAgICByZXBseSgnZXJyb3I9MDt1c2VyPXUnIC4gYmluMmhleChyYW5kb21fYnl0ZXMoNikpIC4gIjtcbiIpOwogICAgfQoKICAgIGlmICgkdHlwZSA9PT0gJ3JhbmRfcmVxdWVzdCcpIHsKICAgICAgICByYXRlTGltaXQoJGRiLCAkdHlwZSk7CiAgICAgICAgZm9yICgkYXR0ZW1wdCA9IDA7ICRhdHRlbXB0IDwgMzsgJGF0dGVtcHQrKykgewogICAgICAgICAgICAkdXNlcm5hbWUgPSAnZycgLiBiaW4yaGV4KHJhbmRvbV9ieXRlcyg2KSk7CiAgICAgICAgICAgICRwYXNzd29yZCA9IGJpbjJoZXgocmFuZG9tX2J5dGVzKDgpKTsKICAgICAgICAgICAgaWYgKGNyZWF0ZUFjY291bnQoJGRiLCAkdXNlcm5hbWUsICRwYXNzd29yZCkpIHsKICAgICAgICAgICAgICAgICRzZXNzaW9uID0gaXNzdWVTZXNzaW9uKCRkYiwgJHVzZXJuYW1lLCAkY2VudGVyKTsKICAgICAgICAgICAgICAgIHJlcGx5KCJlcnJvcj0wO3skdXNlcm5hbWV9O3skcGFzc3dvcmR9O3Nlc3Npb25rZXk9eyRzZXNzaW9ufTtcbiIpOwogICAgICAgICAgICB9CiAgICAgICAgfQogICAgICAgIGVycm9yUmVwbHkoMywgNTAzKTsKICAgIH0KCiAgICBpZiAoJHR5cGUgPT09ICdyZWdpc3QnKSB7CiAgICAgICAgcmF0ZUxpbWl0KCRkYiwgJHR5cGUpOwogICAgICAgICR1c2VybmFtZSA9IG5vcm1hbGl6ZVVzZXIoKHN0cmluZykoJF9HRVRbJ3VzZXInXSA/PyAnJykpOwogICAgICAgICRwYXNzd29yZCA9IChzdHJpbmcpKCRfR0VUWydwd2QnXSA/PyAnJyk7CiAgICAgICAgaWYgKCR1c2VybmFtZSA9PT0gbnVsbCB8fCBzdHJsZW4oJHBhc3N3b3JkKSA8IDYgfHwgc3RybGVuKCRwYXNzd29yZCkgPiA3MikgewogICAgICAgICAgICBlcnJvclJlcGx5KDEsIDQwMCk7CiAgICAgICAgfQogICAgICAgIGlmICghY3JlYXRlQWNjb3VudCgkZGIsICR1c2VybmFtZSwgJHBhc3N3b3JkKSkgewogICAgICAgICAgICBlcnJvclJlcGx5KDMpOwogICAgICAgIH0KICAgICAgICByZXBseSgiZXJyb3I9MDtcbiIpOwogICAgfQoKICAgIGlmICgkdHlwZSA9PT0gJ21vZGlmeV9wd2QnKSB7CiAgICAgICAgcmF0ZUxpbWl0KCRkYiwgJHR5cGUpOwogICAgICAgICR1c2VybmFtZSA9IG5vcm1hbGl6ZVVzZXIoKHN0cmluZykoJF9HRVRbJ3VzZXInXSA/PyAnJykpOwogICAgICAgICRvbGRQYXNzd29yZCA9IChzdHJpbmcpKCRfR0VUWydwd2QnXSA/PyAnJyk7CiAgICAgICAgJG5ld1Bhc3N3b3JkID0gKHN0cmluZykoJF9HRVRbJ25ld3B3ZCddID8/ICcnKTsKICAgICAgICBpZiAoJHVzZXJuYW1lID09PSBudWxsIHx8IHN0cmxlbigkb2xkUGFzc3dvcmQpID4gNzIgfHwgc3RybGVuKCRuZXdQYXNzd29yZCkgPCA2IHx8IHN0cmxlbigkbmV3UGFzc3dvcmQpID4gNzIpIHsKICAgICAgICAgICAgZXJyb3JSZXBseSgxLCA0MDApOwogICAgICAgIH0KICAgICAgICAkc3RtdCA9ICRkYi0+cHJlcGFyZSgnU0VMRUNUIHBhc3N3b3JkX2hhc2ggRlJPTSBhdXRoX2FjY291bnRzIFdIRVJFIHVzZXJuYW1lID0gPyBBTkQgZGlzYWJsZWQgPSAwJyk7CiAgICAgICAgJHN0bXQtPmV4ZWN1dGUoWyR1c2VybmFtZV0pOwogICAgICAgICRoYXNoID0gJHN0bXQtPmZldGNoQ29sdW1uKCk7CiAgICAgICAgaWYgKCFpc19zdHJpbmcoJGhhc2gpIHx8ICFwYXNzd29yZF92ZXJpZnkoJG9sZFBhc3N3b3JkLCAkaGFzaCkpIHsKICAgICAgICAgICAgZXJyb3JSZXBseSgyKTsKICAgICAgICB9CiAgICAgICAgJGRiLT5wcmVwYXJlKCdVUERBVEUgYXV0aF9hY2NvdW50cyBTRVQgcGFzc3dvcmRfaGFzaCA9ID8gV0hFUkUgdXNlcm5hbWUgPSA/JykKICAgICAgICAgICAgLT5leGVjdXRlKFtwYXNzd29yZF9oYXNoKCRuZXdQYXNzd29yZCwgUEFTU1dPUkRfREVGQVVMVCksICR1c2VybmFtZV0pOwogICAgICAgIHJlcGx5KCJlcnJvcj0wO1xuIik7CiAgICB9CgogICAgaWYgKCR0eXBlID09PSAnbG9naW4nKSB7CiAgICAgICAgcmF0ZUxpbWl0KCRkYiwgJHR5cGUpOwogICAgICAgICR1c2VybmFtZSA9IG5vcm1hbGl6ZVVzZXIoKHN0cmluZykoJF9HRVRbJ3VzZXInXSA/PyAnJykpOwogICAgICAgICRwYXNzd29yZCA9IChzdHJpbmcpKCRfR0VUWydwd2QnXSA/PyAnJyk7CiAgICAgICAgaWYgKCR1c2VybmFtZSA9PT0gbnVsbCB8fCBzdHJsZW4oJHBhc3N3b3JkKSA+IDcyKSB7CiAgICAgICAgICAgIGVycm9yUmVwbHkoMSwgNDAwKTsKICAgICAgICB9CiAgICAgICAgJHN0bXQgPSAkZGItPnByZXBhcmUoJ1NFTEVDVCBwYXNzd29yZF9oYXNoIEZST00gYXV0aF9hY2NvdW50cyBXSEVSRSB1c2VybmFtZSA9ID8gQU5EIGRpc2FibGVkID0gMCcpOwogICAgICAgICRzdG10LT5leGVjdXRlKFskdXNlcm5hbWVdKTsKICAgICAgICAkaGFzaCA9ICRzdG10LT5mZXRjaENvbHVtbigpOwogICAgICAgIGlmICghaXNfc3RyaW5nKCRoYXNoKSB8fCAhcGFzc3dvcmRfdmVyaWZ5KCRwYXNzd29yZCwgJGhhc2gpKSB7CiAgICAgICAgICAgIGVycm9yUmVwbHkoMik7CiAgICAgICAgfQogICAgICAgICRwdXNoSWQgPSBzdWJzdHIoKHN0cmluZykoJF9HRVRbJ3B1c2hJZCddID8/ICcnKSwgMCwgMTI4KTsKICAgICAgICBbJGdhbWVBY2NvdW50LCAkZ2FtZVBhc3N3b3JkXSA9IHN5bmNHYW1lQWNjb3VudCgkdXNlcm5hbWUsICRwdXNoSWQpOwogICAgICAgIHJlcGx5KCJlcnJvcj0wO3skZ2FtZUFjY291bnR9O3skZ2FtZVBhc3N3b3JkfTtcbiIpOwogICAgfQoKICAgIGlmICgkdHlwZSA9PT0gJ3Nlc3Npb25fY2hlY2snKSB7CiAgICAgICAgJHVzZXJuYW1lID0gbm9ybWFsaXplVXNlcigoc3RyaW5nKSgkX0dFVFsndXNlciddID8/ICcnKSk7CiAgICAgICAgJHRva2VuID0gKHN0cmluZykoJF9HRVRbJ3Nlc3Npb25rZXknXSA/PyAnJyk7CiAgICAgICAgaWYgKCR1c2VybmFtZSA9PT0gbnVsbCB8fCBzdHJsZW4oJHRva2VuKSA+IDI1NikgewogICAgICAgICAgICBlcnJvclJlcGx5KDEsIDQwMCk7CiAgICAgICAgfQogICAgICAgICRzdG10ID0gJGRiLT5wcmVwYXJlKCdTRUxFQ1QgdXNlcm5hbWUgRlJPTSBhdXRoX3Nlc3Npb25zIFdIRVJFIHRva2VuX2hhc2ggPSA/IEFORCBleHBpcmVzX2F0ID49ID8nKTsKICAgICAgICAkc3RtdC0+ZXhlY3V0ZShbaGFzaCgnc2hhMjU2JywgJHRva2VuKSwgdGltZSgpXSk7CiAgICAgICAgJHNlc3Npb25Vc2VyID0gJHN0bXQtPmZldGNoQ29sdW1uKCk7CiAgICAgICAgaWYgKCFpc19zdHJpbmcoJHNlc3Npb25Vc2VyKSB8fCAhaGFzaF9lcXVhbHMoJHNlc3Npb25Vc2VyLCAkdXNlcm5hbWUpKSB7CiAgICAgICAgICAgIGVycm9yUmVwbHkoMik7CiAgICAgICAgfQogICAgICAgICRzdG10ID0gJGRiLT5wcmVwYXJlKCdTRUxFQ1QgMSBGUk9NIGF1dGhfYWNjb3VudHMgV0hFUkUgdXNlcm5hbWUgPSA/IEFORCBkaXNhYmxlZCA9IDAnKTsKICAgICAgICAkc3RtdC0+ZXhlY3V0ZShbJHVzZXJuYW1lXSk7CiAgICAgICAgaWYgKCEkc3RtdC0+ZmV0Y2hDb2x1bW4oKSkgewogICAgICAgICAgICBlcnJvclJlcGx5KDIpOwogICAgICAgIH0KICAgICAgICAkcHVzaElkID0gc3Vic3RyKChzdHJpbmcpKCRfR0VUWydwdXNoSWQnXSA/PyAnJyksIDAsIDEyOCk7CiAgICAgICAgWyRnYW1lQWNjb3VudCwgJGdhbWVQYXNzd29yZF0gPSBzeW5jR2FtZUFjY291bnQoJHVzZXJuYW1lLCAkcHVzaElkKTsKICAgICAgICAkZGItPnByZXBhcmUoJ0RFTEVURSBGUk9NIGF1dGhfc2Vzc2lvbnMgV0hFUkUgdG9rZW5faGFzaCA9ID8nKS0+ZXhlY3V0ZShbaGFzaCgnc2hhMjU2JywgJHRva2VuKV0pOwogICAgICAgIHJlcGx5KCJlcnJvcj0wO3skZ2FtZUFjY291bnR9O3skZ2FtZVBhc3N3b3JkfTtcbiIpOwogICAgfQoKICAgIGVycm9yUmVwbHkoMSwgNDA0KTsKfSBjYXRjaCAoVGhyb3dhYmxlICRlKSB7CiAgICBlcnJvcl9sb2coJ1RUWVggYWNjb3VudCBlbmRwb2ludCBmYWlsZWQ6ICcgLiBnZXRfY2xhc3MoJGUpKTsKICAgIHJlcGx5KCJlcnJvcj0yO3JldHVybl9tc2c9c2VydmljZSB1bmF2YWlsYWJsZTtcbiIsIDUwMyk7Cn0K
+<?php
+declare(strict_types=1);
+
+ini_set('display_errors', '0');
+header('Content-Type: text/plain; charset=utf-8');
+header('Cache-Control: no-store, max-age=0');
+header('Pragma: no-cache');
+
+function reply(string $body, int $status = 200): never
+{
+    http_response_code($status);
+    echo $body;
+    exit;
+}
+
+function errorReply(int $code, int $status = 200): never
+{
+    reply("error={$code};\n", $status);
+}
+
+function requiredEnv(string $name): string
+{
+    $value = getenv($name);
+    if ($value === false || $value === '') {
+        throw new RuntimeException('service configuration unavailable');
+    }
+    return $value;
+}
+
+function openAuthDb(): PDO
+{
+    $path = getenv('AUTH_DB_PATH') ?: '/var/lib/ttyx-auth/accounts.sqlite';
+    $directory = dirname($path);
+    if (!is_dir($directory) && !mkdir($directory, 0700, true) && !is_dir($directory)) {
+        throw new RuntimeException('auth store unavailable');
+    }
+    $db = new PDO('sqlite:' . $path, null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+    $db->exec('PRAGMA journal_mode=WAL');
+    $db->exec('PRAGMA busy_timeout=5000');
+    $db->exec('CREATE TABLE IF NOT EXISTS auth_accounts (
+        username TEXT PRIMARY KEY COLLATE NOCASE,
+        password_hash TEXT NOT NULL,
+        created_at INTEGER NOT NULL,
+        disabled INTEGER NOT NULL DEFAULT 0
+    )');
+    $db->exec('CREATE TABLE IF NOT EXISTS auth_sessions (
+        token_hash TEXT PRIMARY KEY,
+        username TEXT NOT NULL,
+        center_type TEXT NOT NULL,
+        expires_at INTEGER NOT NULL
+    )');
+    $db->exec('CREATE TABLE IF NOT EXISTS rate_windows (
+        bucket TEXT NOT NULL,
+        window_start INTEGER NOT NULL,
+        hits INTEGER NOT NULL,
+        PRIMARY KEY (bucket, window_start)
+    )');
+    return $db;
+}
+
+function rateLimit(PDO $db, string $operation): void
+{
+    $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+    $bucket = hash('sha256', $operation . "\0" . $ip);
+    $window = intdiv(time(), 60) * 60;
+    $db->prepare('DELETE FROM rate_windows WHERE window_start < ?')->execute([$window - 3600]);
+    $db->prepare('INSERT INTO rate_windows(bucket, window_start, hits) VALUES(?, ?, 1)
+        ON CONFLICT(bucket, window_start) DO UPDATE SET hits = hits + 1')->execute([$bucket, $window]);
+    $stmt = $db->prepare('SELECT hits FROM rate_windows WHERE bucket = ? AND window_start = ?');
+    $stmt->execute([$bucket, $window]);
+    if ((int)$stmt->fetchColumn() > 20) {
+        errorReply(4, 429);
+    }
+}
+
+function normalizeUser(string $value): ?string
+{
+    $value = strtolower(trim($value));
+    return preg_match('/\A[a-z0-9_.-]{3,32}\z/', $value) === 1 ? $value : null;
+}
+
+function validCenter(string $value): bool
+{
+    return preg_match('/\A[a-zA-Z0-9_.-]{1,40}\z/', $value) === 1;
+}
+
+function createAccount(PDO $db, string $username, string $password): bool
+{
+    if (strlen($password) < 6 || strlen($password) > 72) {
+        return false;
+    }
+    try {
+        $stmt = $db->prepare('INSERT INTO auth_accounts(username, password_hash, created_at) VALUES(?, ?, ?)');
+        $stmt->execute([$username, password_hash($password, PASSWORD_DEFAULT), time()]);
+        return true;
+    } catch (PDOException $e) {
+        // SQLite reports UNIQUE violations with SQLSTATE 23000 in some PDO
+        // builds and the driver-specific code/message in others.
+        if ((string)$e->getCode() === '23000' || str_contains($e->getMessage(), 'UNIQUE constraint failed')) {
+            return false;
+        }
+        throw $e;
+    }
+}
+
+function issueSession(PDO $db, string $username, string $center): string
+{
+    $token = rtrim(strtr(base64_encode(random_bytes(32)), '+/', '-_'), '=');
+    $stmt = $db->prepare('INSERT INTO auth_sessions(token_hash, username, center_type, expires_at) VALUES(?, ?, ?, ?)');
+    $stmt->execute([hash('sha256', $token), $username, $center, time() + 600]);
+    return $token;
+}
+
+function syncGameAccount(string $username, string $pushId): array
+{
+    $host = requiredEnv('GAME_DB_HOST');
+    $port = getenv('GAME_DB_PORT') ?: '3306';
+    $database = getenv('GAME_DB_NAME') ?: 'hp_account_head';
+    if (!preg_match('/\A[a-zA-Z0-9_]+\z/', $database) || !ctype_digit($port) || (int)$port < 1 || (int)$port > 65535) {
+        throw new RuntimeException('game database configuration unavailable');
+    }
+    $dsn = "mysql:host={$host};port={$port};dbname={$database};charset=utf8mb4";
+    $gameDb = new PDO($dsn, requiredEnv('GAME_DB_USER'), requiredEnv('GAME_DB_PASSWORD'), [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_EMULATE_PREPARES => false,
+        PDO::ATTR_TIMEOUT => 5,
+    ]);
+    $gameAccount = $username . '@@kt';
+    $gamePassword = bin2hex(random_bytes(16));
+    $sql = 'INSERT INTO t_mall_account (ACCOUNT, PASSWORD, POINT, BONUS, CREATETIME, DEVICEID)
+            VALUES (?, ?, 0, 0, NOW(), ?)
+            ON DUPLICATE KEY UPDATE PASSWORD = VALUES(PASSWORD), DEVICEID = VALUES(DEVICEID)';
+    $stmt = $gameDb->prepare($sql);
+    $stmt->execute([$gameAccount, md5($gamePassword), $pushId]);
+    return [$gameAccount, $gamePassword];
+}
+
+try {
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET') {
+        errorReply(1, 405);
+    }
+    $type = (string)($_GET['type'] ?? '');
+    $center = (string)($_GET['centerType'] ?? '');
+    if ($type === '' || !validCenter($center)) {
+        errorReply(1, 400);
+    }
+    $db = openAuthDb();
+
+    if ($type === 'request_regist') {
+        rateLimit($db, $type);
+        reply('error=0;user=u' . bin2hex(random_bytes(6)) . ";\n");
+    }
+
+    if ($type === 'rand_request') {
+        rateLimit($db, $type);
+        for ($attempt = 0; $attempt < 3; $attempt++) {
+            $username = 'g' . bin2hex(random_bytes(6));
+            $password = bin2hex(random_bytes(8));
+            if (createAccount($db, $username, $password)) {
+                $session = issueSession($db, $username, $center);
+                reply("error=0;{$username};{$password};sessionkey={$session};\n");
+            }
+        }
+        errorReply(3, 503);
+    }
+
+    if ($type === 'regist') {
+        rateLimit($db, $type);
+        $username = normalizeUser((string)($_GET['user'] ?? ''));
+        $password = (string)($_GET['pwd'] ?? '');
+        if ($username === null || strlen($password) < 6 || strlen($password) > 72) {
+            errorReply(1, 400);
+        }
+        if (!createAccount($db, $username, $password)) {
+            errorReply(3);
+        }
+        reply("error=0;\n");
+    }
+
+    if ($type === 'modify_pwd') {
+        rateLimit($db, $type);
+        $username = normalizeUser((string)($_GET['user'] ?? ''));
+        $oldPassword = (string)($_GET['pwd'] ?? '');
+        $newPassword = (string)($_GET['newpwd'] ?? '');
+        if ($username === null || strlen($oldPassword) > 72 || strlen($newPassword) < 6 || strlen($newPassword) > 72) {
+            errorReply(1, 400);
+        }
+        $stmt = $db->prepare('SELECT password_hash FROM auth_accounts WHERE username = ? AND disabled = 0');
+        $stmt->execute([$username]);
+        $hash = $stmt->fetchColumn();
+        if (!is_string($hash) || !password_verify($oldPassword, $hash)) {
+            errorReply(2);
+        }
+        $db->prepare('UPDATE auth_accounts SET password_hash = ? WHERE username = ?')
+            ->execute([password_hash($newPassword, PASSWORD_DEFAULT), $username]);
+        reply("error=0;\n");
+    }
+
+    if ($type === 'login') {
+        rateLimit($db, $type);
+        $username = normalizeUser((string)($_GET['user'] ?? ''));
+        $password = (string)($_GET['pwd'] ?? '');
+        if ($username === null || strlen($password) > 72) {
+            errorReply(1, 400);
+        }
+        $stmt = $db->prepare('SELECT password_hash FROM auth_accounts WHERE username = ? AND disabled = 0');
+        $stmt->execute([$username]);
+        $hash = $stmt->fetchColumn();
+        if (!is_string($hash) || !password_verify($password, $hash)) {
+            errorReply(2);
+        }
+        $pushId = substr((string)($_GET['pushId'] ?? ''), 0, 128);
+        [$gameAccount, $gamePassword] = syncGameAccount($username, $pushId);
+        reply("error=0;{$gameAccount};{$gamePassword};\n");
+    }
+
+    if ($type === 'session_check') {
+        $username = normalizeUser((string)($_GET['user'] ?? ''));
+        $token = (string)($_GET['sessionkey'] ?? '');
+        if ($username === null || strlen($token) > 256) {
+            errorReply(1, 400);
+        }
+        $stmt = $db->prepare('SELECT username FROM auth_sessions WHERE token_hash = ? AND expires_at >= ?');
+        $stmt->execute([hash('sha256', $token), time()]);
+        $sessionUser = $stmt->fetchColumn();
+        if (!is_string($sessionUser) || !hash_equals($sessionUser, $username)) {
+            errorReply(2);
+        }
+        $stmt = $db->prepare('SELECT 1 FROM auth_accounts WHERE username = ? AND disabled = 0');
+        $stmt->execute([$username]);
+        if (!$stmt->fetchColumn()) {
+            errorReply(2);
+        }
+        $pushId = substr((string)($_GET['pushId'] ?? ''), 0, 128);
+        [$gameAccount, $gamePassword] = syncGameAccount($username, $pushId);
+        $db->prepare('DELETE FROM auth_sessions WHERE token_hash = ?')->execute([hash('sha256', $token)]);
+        reply("error=0;{$gameAccount};{$gamePassword};\n");
+    }
+
+    errorReply(1, 404);
+} catch (Throwable $e) {
+    error_log('TTYX account endpoint failed: ' . get_class($e));
+    reply("error=2;return_msg=service unavailable;\n", 503);
+}
