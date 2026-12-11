@@ -1,0 +1,21 @@
+[Unit]
+Description=TTYX Windows game core under Wine compatibility
+After=network.target mariadb.service
+Requires=mariadb.service
+
+[Service]
+Type=simple
+User=ttyx
+Group=ttyx
+EnvironmentFile=/etc/ttyx/wine-core.env
+ExecStart=/usr/bin/env bash /opt/ttyx/wine-compat/run-core.sh
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/ttyx/Server /var/lib/ttyx-wine /var/log/ttyx-wine
+
+[Install]
+WantedBy=multi-user.target
