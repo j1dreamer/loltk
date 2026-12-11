@@ -1,0 +1,9 @@
+.git
+.env
+**/.env
+**/mysql/data
+**/*.ipa
+**/*.apk
+**/*.rar
+**/*.zip
+**/*.log
