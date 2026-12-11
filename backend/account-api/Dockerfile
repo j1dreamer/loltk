@@ -1,1 +1,10 @@
-RlJPTSBwaHA6OC4zLWZwbS1hbHBpbmUKClJVTiBkb2NrZXItcGhwLWV4dC1pbnN0YWxsIHBkb19teXNxbCBwZG9fc3FsaXRlIFwKICAgICYmIG1rZGlyIC1wIC92YXIvbGliL3R0eXgtYXV0aCBcCiAgICAmJiBjaG93biAtUiB3d3ctZGF0YTp3d3ctZGF0YSAvdmFyL2xpYi90dHl4LWF1dGgKCldPUktESVIgL3Zhci93d3cvaHRtbApDT1BZIGluZGV4LnBocCAvdmFyL3d3dy9odG1sL2luZGV4LnBocAoKRVhQT1NFIDkwMDAK
+FROM php:8.3-fpm-alpine
+
+RUN docker-php-ext-install pdo_mysql pdo_sqlite \
+    && mkdir -p /var/lib/ttyx-auth \
+    && chown -R www-data:www-data /var/lib/ttyx-auth
+
+WORKDIR /var/www/html
+COPY index.php /var/www/html/index.php
+
+EXPOSE 9000
