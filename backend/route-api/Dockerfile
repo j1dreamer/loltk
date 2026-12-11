@@ -1,1 +1,15 @@
-RlJPTSBhbHBpbmU6My4yMSBBUyBidWlsZApSVU4gYXBrIGFkZCAtLW5vLWNhY2hlIGcrKyBtdXNsLWRldgpXT1JLRElSIC9zcmMKQ09QWSBuYXRpdmUtcHJvdG90eXBlL21haW4uY3BwIC4vbWFpbi5jcHAKUlVOIGcrKyAtc3RkPWMrKzIwIC1PMiAtV2FsbCAtV2V4dHJhIC1XcGVkYW50aWMgbWFpbi5jcHAgLW8gcm91dGUtYXBpCgpGUk9NIGFscGluZTozLjIxClJVTiBhcGsgYWRkIC0tbm8tY2FjaGUgbGlic3RkYysrIFwKICAgICYmIGFkZHVzZXIgLUQgLUggLXMgL3NiaW4vbm9sb2dpbiByb3V0ZWFwaQpXT1JLRElSIC9hcHAKQ09QWSAtLWZyb209YnVpbGQgL3NyYy9yb3V0ZS1hcGkgL3Vzci9sb2NhbC9iaW4vcm91dGUtYXBpCkNPUFkgbmF0aXZlLXByb3RvdHlwZS93d3cgL2FwcC93d3cKVVNFUiByb3V0ZWFwaQpFWFBPU0UgODA4MApDTUQgWyIvdXNyL2xvY2FsL2Jpbi9yb3V0ZS1hcGkiXQo=
+FROM alpine:3.21 AS build
+RUN apk add --no-cache g++ musl-dev
+WORKDIR /src
+COPY native-prototype/main.cpp ./main.cpp
+RUN g++ -std=c++20 -O2 -Wall -Wextra -Wpedantic main.cpp -o route-api
+
+FROM alpine:3.21
+RUN apk add --no-cache libstdc++ \
+    && adduser -D -H -s /sbin/nologin routeapi
+WORKDIR /app
+COPY --from=build /src/route-api /usr/local/bin/route-api
+COPY native-prototype/www /app/www
+USER routeapi
+EXPOSE 8080
+CMD ["/usr/local/bin/route-api"]
