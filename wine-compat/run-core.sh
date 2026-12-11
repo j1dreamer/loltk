@@ -1,1 +1,78 @@
-IyEvdXNyL2Jpbi9lbnYgYmFzaApzZXQgLUVldW8gcGlwZWZhaWwKCmNvcmVfcm9vdD0iJHtDT1JFX1JPT1Q6LS9vcHQvdHR5eC9TZXJ2ZXJ9Igp3aW5lX3ByZWZpeD0iJHtXSU5FUFJFRklYOi0vdmFyL2xpYi90dHl4LXdpbmUvcHJlZml4fSIKbG9nX2Rpcj0iJHtMT0dfRElSOi0vdmFyL2xvZy90dHl4LXdpbmV9Igp4dmZiX3J1bm5lcj0iJHtYVkZCX1JVTjoteHZmYi1ydW59Igp3aW5lX2Jpbj0iJHtXSU5FX0JJTjotd2luZX0iCndpbmVzZXJ2ZXJfYmluPSIke1dJTkVTRVJWRVJfQklOOi13aW5lc2VydmVyfSIKCmZvciBjb21tYW5kX25hbWUgaW4gIiR3aW5lX2JpbiIgIiR3aW5lc2VydmVyX2JpbiIgIiR4dmZiX3J1bm5lciI7IGRvCiAgY29tbWFuZCAtdiAiJGNvbW1hbmRfbmFtZSIgPi9kZXYvbnVsbCAyPiYxIHx8IHsKICAgIGVjaG8gIlJlcXVpcmVkIGNvbW1hbmQgbm90IGZvdW5kOiAkY29tbWFuZF9uYW1lIiA+JjIKICAgIGV4aXQgMgogIH0KZG9uZQoKW1sgLWYgIiRjb3JlX3Jvb3QvY29yZWNvbmZpZy54bWwiIF1dIHx8IHsgZWNobyAiTWlzc2luZyAkY29yZV9yb290L2NvcmVjb25maWcueG1sIiA+JjI7IGV4aXQgMjsgfQpmb3IgaXRlbSBpbiBcCiAgInNlcnZlcmxvZzpocF9zZXJ2ZXJsb2cuZXhlIiBcCiAgInNlcnZlcm1hbmFnZXI6aHBfc2VydmVybWFuYWdlci5leGUiIFwKICAic2VydmVybWFpbDpocF9zZXJ2ZXJtYWlsLmV4ZSIgXAogICJzZXJ2ZXJnYXRld2F5OmhwX3NlcnZlcmdhdGV3YXkuZXhlIiBcCiAgInNlcnZlcmJhdHRsZTpocF9zZXJ2ZXJiYXR0bGUuZXhlIjsgZG8KICBjb21wb25lbnQ9IiR7aXRlbSUlOip9IgogIGV4ZWN1dGFibGU9IiR7aXRlbSMjKjp9IgogIFtbIC1kICIkY29yZV9yb290LyRjb21wb25lbnQiICYmIC1mICIkY29yZV9yb290L2Jpbi8kZXhlY3V0YWJsZSIgXV0gfHwgewogICAgZWNobyAiTWlzc2luZyBjb21wb25lbnQgb3IgZXhlY3V0YWJsZTogJGNvbXBvbmVudC8kZXhlY3V0YWJsZSIgPiYyCiAgICBleGl0IDIKICB9CmRvbmUKCm1rZGlyIC1wICIkd2luZV9wcmVmaXgiICIkbG9nX2RpciIKZXhwb3J0IFdJTkVQUkVGSVg9IiR3aW5lX3ByZWZpeCIKZXhwb3J0IFdJTkVERUJVRz0iJHtXSU5FREVCVUc6LS1hbGx9IgoKIyBNYXRjaCB0aGUgb3JpZ2luYWwgV2luZG93cyBsYXVuY2hlcjogc3luY2hyb25pemUgdGhlIHNoYXJlZCBjb25maWcsIHRoZW4gc3RhcnQgc2VydmljZXMgaW4gb3JkZXIuCmZvciBjb21wb25lbnQgaW4gc2VydmVybWFuYWdlciBzZXJ2ZXJtYWlsIHNlcnZlcmxvZyBzZXJ2ZXJnYXRld2F5IHNlcnZlcmJhdHRsZTsgZG8KICBpbnN0YWxsIC1tIDA2NDQgIiRjb3JlX3Jvb3QvY29yZWNvbmZpZy54bWwiICIkY29yZV9yb290LyRjb21wb25lbnQvY29yZWNvbmZpZy54bWwiCmRvbmUKCnBpZHM9KCkKY2xlYW51cCgpIHsKICB0cmFwIC0gRVhJVCBJTlQgVEVSTQogIGZvciBwaWQgaW4gIiR7cGlkc1tAXTotfSI7IGRvIGtpbGwgIiRwaWQiIDI+L2Rldi9udWxsIHx8IHRydWU7IGRvbmUKICAiJHdpbmVzZXJ2ZXJfYmluIiAtayA+L2Rldi9udWxsIDI+JjEgfHwgdHJ1ZQogIGZvciBwaWQgaW4gIiR7cGlkc1tAXTotfSI7IGRvIHdhaXQgIiRwaWQiIDI+L2Rldi9udWxsIHx8IHRydWU7IGRvbmUKfQp0cmFwIGNsZWFudXAgRVhJVCBJTlQgVEVSTQoKc3RhcnRfY29tcG9uZW50KCkgewogIGxvY2FsIGNvbXBvbmVudD0iJDEiIGV4ZWN1dGFibGU9IiQyIgogICgKICAgIGNkICIkY29yZV9yb290LyRjb21wb25lbnQiCiAgICBleGVjICIkeHZmYl9ydW5uZXIiIC1hICIkd2luZV9iaW4iICIkY29yZV9yb290L2Jpbi8kZXhlY3V0YWJsZSIKICApID4+IiRsb2dfZGlyLyRjb21wb25lbnQubG9nIiAyPiYxICYKICBsb2NhbCBwaWQ9JCEKICBwaWRzKz0oIiRwaWQiKQogIHNsZWVwIDEKICBpZiAhIGtpbGwgLTAgIiRwaWQiIDI+L2Rldi9udWxsOyB0aGVuCiAgICBlY2hvICIke2NvbXBvbmVudH0gZXhpdGVkIGR1cmluZyBzdGFydHVwOyBpbnNwZWN0ICRsb2dfZGlyLyR7Y29tcG9uZW50fS5sb2ciID4mMgogICAgcmV0dXJuIDEKICBmaQp9CgpzdGFydF9jb21wb25lbnQgc2VydmVybG9nIGhwX3NlcnZlcmxvZy5leGUKc3RhcnRfY29tcG9uZW50IHNlcnZlcm1hbmFnZXIgaHBfc2VydmVybWFuYWdlci5leGUKc3RhcnRfY29tcG9uZW50IHNlcnZlcm1haWwgaHBfc2VydmVybWFpbC5leGUKc3RhcnRfY29tcG9uZW50IHNlcnZlcmdhdGV3YXkgaHBfc2VydmVyZ2F0ZXdheS5leGUKc3RhcnRfY29tcG9uZW50IHNlcnZlcmJhdHRsZSBocF9zZXJ2ZXJiYXR0bGUuZXhlCgplY2hvICJXaW5lIGNvbXBhdGliaWxpdHkgc2VydmljZXMgc3RhcnRlZC4gTG9nczogJGxvZ19kaXIiCnNldCArZQp3YWl0IC1uICIke3BpZHNbQF19IgpzdGF0dXM9JD8Kc2V0IC1lCmVjaG8gIkEgV2luZSBzZXJ2aWNlIGV4aXRlZDsgc3RvcHBpbmcgdGhlIHJlbWFpbmluZyBzZXJ2aWNlcy4iID4mMgpleGl0ICIkc3RhdHVzIgo=
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+core_root="${CORE_ROOT:-/opt/ttyx/Server}"
+wine_prefix="${WINEPREFIX:-/var/lib/ttyx-wine/prefix}"
+log_dir="${LOG_DIR:-/var/log/ttyx-wine}"
+xvfb_runner="${XVFB_RUN:-xvfb-run}"
+wine_bin="${WINE_BIN:-wine}"
+wineserver_bin="${WINESERVER_BIN:-wineserver}"
+
+for command_name in "$wine_bin" "$wineserver_bin" "$xvfb_runner"; do
+  command -v "$command_name" >/dev/null 2>&1 || {
+    echo "Required command not found: $command_name" >&2
+    exit 2
+  }
+done
+
+[[ -f "$core_root/coreconfig.xml" ]] || { echo "Missing $core_root/coreconfig.xml" >&2; exit 2; }
+for item in \
+  "serverlog:hp_serverlog.exe" \
+  "servermanager:hp_servermanager.exe" \
+  "servermail:hp_servermail.exe" \
+  "servergateway:hp_servergateway.exe" \
+  "serverbattle:hp_serverbattle.exe"; do
+  component="${item%%:*}"
+  executable="${item##*:}"
+  [[ -d "$core_root/$component" && -f "$core_root/bin/$executable" ]] || {
+    echo "Missing component or executable: $component/$executable" >&2
+    exit 2
+  }
+done
+
+mkdir -p "$wine_prefix" "$log_dir"
+export WINEPREFIX="$wine_prefix"
+export WINEDEBUG="${WINEDEBUG:--all}"
+
+# Match the original Windows launcher: synchronize the shared config, then start services in order.
+for component in servermanager servermail serverlog servergateway serverbattle; do
+  install -m 0644 "$core_root/coreconfig.xml" "$core_root/$component/coreconfig.xml"
+done
+
+pids=()
+cleanup() {
+  trap - EXIT INT TERM
+  for pid in "${pids[@]:-}"; do kill "$pid" 2>/dev/null || true; done
+  "$wineserver_bin" -k >/dev/null 2>&1 || true
+  for pid in "${pids[@]:-}"; do wait "$pid" 2>/dev/null || true; done
+}
+trap cleanup EXIT INT TERM
+
+start_component() {
+  local component="$1" executable="$2"
+  (
+    cd "$core_root/$component"
+    exec "$xvfb_runner" -a "$wine_bin" "$core_root/bin/$executable"
+  ) >>"$log_dir/$component.log" 2>&1 &
+  local pid=$!
+  pids+=("$pid")
+  sleep 1
+  if ! kill -0 "$pid" 2>/dev/null; then
+    echo "${component} exited during startup; inspect $log_dir/${component}.log" >&2
+    return 1
+  fi
+}
+
+start_component serverlog hp_serverlog.exe
+start_component servermanager hp_servermanager.exe
+start_component servermail hp_servermail.exe
+start_component servergateway hp_servergateway.exe
+start_component serverbattle hp_serverbattle.exe
+
+echo "Wine compatibility services started. Logs: $log_dir"
+set +e
+wait -n "${pids[@]}"
+status=$?
+set -e
+echo "A Wine service exited; stopping the remaining services." >&2
+exit "$status"
