@@ -20,6 +20,8 @@ This repository does not port or run that core. It only builds the discovery HTT
 
 `native-prototype/install-linux.sh` installs only this route scaffold as a systemd service. It does not install the closed-source game core.
 
+`wine-compat/` is an optional Linux-hosted compatibility runner for the supplied Windows PE32 core. It is not a native port and is not verified in this VM; Wine, the VC++ 2010 runtime, MySQL ODBC 5.1, and a compatible database are still required.
+
 ## Current validation status
 
 The C++20 bootstrap service compiles on this Linux VM. The managed runtime denies `socket()` with `Operation not permitted`, so no live HTTP listener or client connection can be verified here. The supplied server binaries are Windows PE32 files without matching source or a protocol specification; they are not included in this public repository and cannot be run natively on Linux from available source.
