@@ -1,1 +1,20 @@
-W1VuaXRdCkRlc2NyaXB0aW9uPVRUWVggcm91dGUgZGlzY292ZXJ5IHNjYWZmb2xkIChub3QgYSBnYW1lIHNlcnZlcikKQWZ0ZXI9bmV0d29yay50YXJnZXQKCltTZXJ2aWNlXQpUeXBlPXNpbXBsZQpXb3JraW5nRGlyZWN0b3J5PS9vcHQvdHR5eApVc2VyPXR0eXgKR3JvdXA9dHR5eApFbnZpcm9ubWVudEZpbGU9L2V0Yy90dHl4L3JvdXRlLmVudgpFeGVjU3RhcnQ9L29wdC90dHl4L3R0eXgtcm91dGUtc2NhZmZvbGQKUmVzdGFydD1vbi1mYWlsdXJlCk5vTmV3UHJpdmlsZWdlcz10cnVlClByaXZhdGVUbXA9dHJ1ZQpQcm90ZWN0U3lzdGVtPXN0cmljdApQcm90ZWN0SG9tZT10cnVlClJlYWRXcml0ZVBhdGhzPS92YXIvbGliL3R0eXgKCltJbnN0YWxsXQpXYW50ZWRCeT1tdWx0aS11c2VyLnRhcmdldAo=
+[Unit]
+Description=TTYX route discovery scaffold (not a game server)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/ttyx
+User=ttyx
+Group=ttyx
+EnvironmentFile=/etc/ttyx/route.env
+ExecStart=/opt/ttyx/ttyx-route-scaffold
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/ttyx
+
+[Install]
+WantedBy=multi-user.target
