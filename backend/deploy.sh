@@ -1,1 +1,50 @@
-IyEvdXNyL2Jpbi9lbnYgYmFzaApzZXQgLUVldW8gcGlwZWZhaWwKCmluc3RhbGxfZGlyPSIke0xPTFRLX0lOU1RBTExfRElSOi0vb3B0L2xvbHRrfSIKcmVwbz0iaHR0cHM6Ly9naXRodWIuY29tL2oxZHJlYW1lci9sb2x0ay5naXQiCmJyYW5jaD0ibWFpbiIKYXJjaGl2ZT0iaHR0cHM6Ly9jb2RlbG9hZC5naXRodWIuY29tL2oxZHJlYW1lci9sb2x0ay90YXIuZ3ovcmVmcy9oZWFkcy8ke2JyYW5jaH0iCnRtcD0iJChta3RlbXAgLWQpIgp0cmFwICdybSAtcmYgIiR0bXAiJyBFWElUCgppZiBbWyAiJChpZCAtdSkiIC1uZSAwIF1dOyB0aGVuCiAgZWNobyAiUnVuIGFzIHJvb3QgKGZvciBleGFtcGxlLCBzdWRvIGJhc2gpIHRvIGluc3RhbGwgdW5kZXIgJHtpbnN0YWxsX2Rpcn0uIiA+JjIKICBleGl0IDEKZmkKZm9yIHRvb2wgaW4gY3VybCB0YXI7IGRvCiAgY29tbWFuZCAtdiAiJHRvb2wiID4vZGV2L251bGwgMj4mMSB8fCB7IGVjaG8gIk1pc3NpbmcgcmVxdWlyZWQgY29tbWFuZDogJHRvb2wiID4mMjsgZXhpdCAxOyB9CmRvbmUKaWYgISBkb2NrZXIgY29tcG9zZSB2ZXJzaW9uID4vZGV2L251bGwgMj4mMTsgdGhlbgogIGVjaG8gIkRvY2tlciBFbmdpbmUgYW5kIGl0cyBDb21wb3NlIHBsdWdpbiBhcmUgcmVxdWlyZWQuIEluc3RhbGwgdGhlbSwgdGhlbiByZXJ1biB0aGlzIHNjcmlwdC4iID4mMgogIGV4aXQgMQpmaQoKY3VybCAtLWZhaWwgLS1sb2NhdGlvbiAtLXNpbGVudCAtLXNob3ctZXJyb3IgIiRhcmNoaXZlIiAtbyAiJHRtcC9zb3VyY2UudGFyLmd6Igpta2RpciAiJHRtcC9zb3VyY2UiCnRhciAteHpmICIkdG1wL3NvdXJjZS50YXIuZ3oiIC1DICIkdG1wL3NvdXJjZSIgLS1zdHJpcC1jb21wb25lbnRzPTEKCm1rZGlyIC1wICIkaW5zdGFsbF9kaXIiCmlmIFtbIC1mICIkaW5zdGFsbF9kaXIvYmFja2VuZC8uZW52IiBdXTsgdGhlbgogIGNwICIkaW5zdGFsbF9kaXIvYmFja2VuZC8uZW52IiAiJHRtcC9iYWNrZW5kLmVudiIKZmkKY3AgLWEgIiR0bXAvc291cmNlLy4iICIkaW5zdGFsbF9kaXIvIgppZiBbWyAtZiAiJHRtcC9iYWNrZW5kLmVudiIgXV07IHRoZW4KICBpbnN0YWxsIC1tIDA2MDAgIiR0bXAvYmFja2VuZC5lbnYiICIkaW5zdGFsbF9kaXIvYmFja2VuZC8uZW52IgplbGlmIFtbIC1mICIkaW5zdGFsbF9kaXIvYmFja2VuZC8uZW52LmV4YW1wbGUiIF1dOyB0aGVuCiAgaW5zdGFsbCAtbSAwNjAwICIkaW5zdGFsbF9kaXIvYmFja2VuZC8uZW52LmV4YW1wbGUiICIkaW5zdGFsbF9kaXIvYmFja2VuZC8uZW52IgogIGVjaG8gIkNyZWF0ZWQgJHtpbnN0YWxsX2Rpcn0vYmFja2VuZC8uZW52LiBFZGl0IGRhdGFiYXNlIGNyZWRlbnRpYWxzIGFuZCBQVUJMSUNfQkFTRV9VUkwsIHRoZW4gcmVydW46IgogIGVjaG8gIiAgc3Vkb2VkaXQgJHtpbnN0YWxsX2Rpcn0vYmFja2VuZC8uZW52IgogIGVjaG8gIiAgc3VkbyAke2luc3RhbGxfZGlyfS9kZXBsb3kuc2giCiAgZXhpdCAwCmZpCgppZiBncmVwIC1FcSAncmVwbGFjZS13aXRofGV4YW1wbGVcLm5ldCcgIiRpbnN0YWxsX2Rpci9iYWNrZW5kLy5lbnYiOyB0aGVuCiAgZWNobyAiU2V0IGFsbCBwbGFjZWhvbGRlciB2YWx1ZXMgaW4gJHtpbnN0YWxsX2Rpcn0vYmFja2VuZC8uZW52IGJlZm9yZSBkZXBsb3ltZW50LiIgPiYyCiAgZXhpdCAxCmZpCgpjZCAiJGluc3RhbGxfZGlyL2JhY2tlbmQiCmRvY2tlciBjb21wb3NlIC0tZW52LWZpbGUgLmVudiB1cCAtZCAtLWJ1aWxkCmVjaG8gIkhUVFAgc2VydmljZXMgZGVwbG95ZWQuIExvY2FsIGhlYWx0aCBjaGVjazoiCmN1cmwgLS1mYWlsIC0tc2lsZW50IC0tc2hvdy1lcnJvciBodHRwOi8vMTI3LjAuMC4xOjgwODgvaGVhbHRoego=
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+install_dir="${LOLTK_INSTALL_DIR:-/opt/loltk}"
+repo="https://github.com/j1dreamer/loltk.git"
+branch="main"
+archive="https://codeload.github.com/j1dreamer/loltk/tar.gz/refs/heads/${branch}"
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+
+if [[ "$(id -u)" -ne 0 ]]; then
+  echo "Run as root (for example, sudo bash) to install under ${install_dir}." >&2
+  exit 1
+fi
+for tool in curl tar; do
+  command -v "$tool" >/dev/null 2>&1 || { echo "Missing required command: $tool" >&2; exit 1; }
+done
+if ! docker compose version >/dev/null 2>&1; then
+  echo "Docker Engine and its Compose plugin are required. Install them, then rerun this script." >&2
+  exit 1
+fi
+
+curl --fail --location --silent --show-error "$archive" -o "$tmp/source.tar.gz"
+mkdir "$tmp/source"
+tar -xzf "$tmp/source.tar.gz" -C "$tmp/source" --strip-components=1
+
+mkdir -p "$install_dir"
+if [[ -f "$install_dir/backend/.env" ]]; then
+  cp "$install_dir/backend/.env" "$tmp/backend.env"
+fi
+cp -a "$tmp/source/." "$install_dir/"
+if [[ -f "$tmp/backend.env" ]]; then
+  install -m 0600 "$tmp/backend.env" "$install_dir/backend/.env"
+elif [[ -f "$install_dir/backend/.env.example" ]]; then
+  install -m 0600 "$install_dir/backend/.env.example" "$install_dir/backend/.env"
+  echo "Created ${install_dir}/backend/.env. Edit database credentials and PUBLIC_BASE_URL, then rerun:"
+  echo "  sudoedit ${install_dir}/backend/.env"
+  echo "  sudo ${install_dir}/deploy.sh"
+  exit 0
+fi
+
+if grep -Eq 'replace-with|example\.net' "$install_dir/backend/.env"; then
+  echo "Set all placeholder values in ${install_dir}/backend/.env before deployment." >&2
+  exit 1
+fi
+
+cd "$install_dir/backend"
+docker compose --env-file .env up -d --build
+echo "HTTP services deployed. Local health check:"
+curl --fail --silent --show-error http://127.0.0.1:8088/healthz
