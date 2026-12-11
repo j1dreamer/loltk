@@ -15,7 +15,7 @@ The iOS executable contains format strings for:
 
 The extracted PHP `account_server.php` delegates these actions to an external OpenID service. After `session_check`, it calls `update_password_to_db_gmc`, but that function is absent from the supplied PHP files. The wrapper is therefore not a self-contained account service. Reproducing those URL names alone is not sufficient to authenticate a client.
 
-The native HTTP bootstrap service currently serves health, server-list XML, notice text, and an empty patch manifest. Login/auth routes return `501` deliberately.
+The C++ HTTP bootstrap serves health, server-list XML, notice text, and an empty patch manifest. When run alone it returns `501` on account paths. The Docker Compose stack adds a provisional PHP replacement for the account wrapper and routes both `/account_server.php` and the observed legacy `/loginproxy/auth.php` path to it. That handler matches the observed query names and response shape, but it is not yet verified end-to-end against the client and game gateway.
 
 ## Observed game-gateway messages
 
