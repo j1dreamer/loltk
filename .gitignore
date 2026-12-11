@@ -1,0 +1,20 @@
+.env
+*.ipa
+*.apk
+*.rar
+*.zip
+*.7z
+*.MYD
+*.MYI
+*.ibd
+*.ibdata*
+*.log
+logs/
+database/
+player-data/
+vendor-package/
+
+# Local build output
+/native-prototype/ttyx-route-scaffold
+
+/native-prototype/ttyx-route-scaffold
