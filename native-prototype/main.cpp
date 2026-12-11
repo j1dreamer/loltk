@@ -3,6 +3,7 @@
 #include <arpa/inet.h>
 #include <cstdlib>
 #include <cstring>
+#include <fstream>
 #include <iostream>
 #include <sstream>
 #include <string>
@@ -13,6 +14,14 @@ namespace {
 std::string env(const char* key, const char* fallback) {
   const char* v = std::getenv(key);
   return v && *v ? v : fallback;
+}
+
+std::string read_file(const std::string& path) {
+  std::ifstream in(path, std::ios::binary);
+  if (!in) return {};
+  std::ostringstream out;
+  out << in.rdbuf();
+  return out.str();
 }
 
 std::string url_decode(const std::string& in) {
@@ -53,7 +62,7 @@ std::string xml_escape(const std::string& v) {
 void respond(int fd, int status, const std::string& content_type, const std::string& body) {
   const char* reason = status == 200 ? "OK" : status == 400 ? "Bad Request" :
                        status == 404 ? "Not Found" : status == 405 ? "Method Not Allowed" :
-                       "Not Implemented";
+                       status == 500 ? "Internal Server Error" : "Not Implemented";
   std::ostringstream h;
   h << "HTTP/1.1 " << status << ' ' << reason << "\r\n"
     << "Content-Type: " << content_type << "\r\n"
@@ -75,15 +84,21 @@ int main() {
   if (port < 1 || port > 65535) { std::cerr << "Invalid HTTP_PORT\n"; return 2; }
   const int game_port = std::atoi(env("GAME_PORT", "8902").c_str());
   const std::string listen_addr = env("LISTEN_ADDR", "127.0.0.1");
+  const std::string static_dir = env("STATIC_DIR", "./www");
+  const std::string public_base = env("PUBLIC_BASE_URL", ("https://" + host).c_str());
+  if (public_base.empty() || public_base.find_first_of("\r\n\"<>") != std::string::npos) {
+    std::cerr << "Invalid PUBLIC_BASE_URL\n";
+    return 2;
+  }
 
   if (env("PRINT_SERVERLIST", "0") == "1") {
     std::cout << "<?xml version=\"1.0\" encoding=\"utf-8\" ?>\n<root>\n"
               << "  <r id=\"1\" area=\"1区\" name=\"天天英雄\" url=\"" << xml_escape(host)
               << "\" port=\"" << game_port << "\" state=\"1\" channel=\"dev\""
-              << " noticeUrl=\"https://" << xml_escape(host) << "/game/notice.txt\""
-              << " ucloginproxy=\"https://" << xml_escape(host)
+              << " noticeUrl=\"" << xml_escape(public_base) << "/patch/notice.txt\""
+              << " ucloginproxy=\"" << xml_escape(public_base)
               << "/login_query.php?sid=%s&amp;userId=%s&amp;centerType=%s\""
-              << " patchproxy=\"https://" << xml_escape(host) << "/patch/patch.xml\"/>\n</root>\n";
+              << " patchproxy=\"" << xml_escape(public_base) << "/patch/patch.xml\"/>\n</root>\n";
     return 0;
   }
 
@@ -119,16 +134,28 @@ int main() {
       xml << "<?xml version=\"1.0\" encoding=\"utf-8\" ?>\n<root>\n"
           << "  <r id=\"1\" area=\"1区\" name=\"天天英雄\" url=\"" << xml_escape(host)
           << "\" port=\"" << game_port << "\" state=\"1\" channel=\"dev\""
-          << " noticeUrl=\"https://" << xml_escape(host) << "/game/notice.txt\""
-          << " ucloginproxy=\"https://" << xml_escape(host)
+              << " noticeUrl=\"" << xml_escape(public_base) << "/patch/notice.txt\""
+              << " ucloginproxy=\"" << xml_escape(public_base)
           << "/login_query.php?sid=%s&amp;userId=%s&amp;centerType=%s\""
-          << " patchproxy=\"https://" << xml_escape(host) << "/patch/patch.xml\"/>\n</root>\n";
+              << " patchproxy=\"" << xml_escape(public_base) << "/patch/patch.xml\"/>\n</root>\n";
       respond(client, 200, "application/xml; charset=utf-8", xml.str());
-    } else if (path == "/account_server.php") {
+    } else if (path == "/patch/notice.txt" || path == "/game/notice.txt") {
+      const auto body = read_file(static_dir + "/notice.txt");
+      if (body.empty()) respond(client, 500, "text/plain; charset=utf-8", "notice file unavailable\n");
+      else respond(client, 200, "text/plain; charset=utf-8", body);
+    } else if (path == "/patch/patch.xml") {
+      const auto body = read_file(static_dir + "/patch.xml");
+      if (body.empty()) respond(client, 500, "application/xml; charset=utf-8", "patch manifest unavailable\n");
+      else respond(client, 200, "application/xml; charset=utf-8", body);
+    } else if (path == "/account_server.php" || path == "/loginproxy/auth.php" ||
+               path == "/login_query.php") {
       const auto type = query_value(query, "type");
       const auto center = query_value(query, "centerType");
-      if (type.empty() || center.empty()) respond(client, 400, "text/plain; charset=utf-8", "error=1;\n");
-      else respond(client, 501, "text/plain; charset=utf-8", "error=2;return_msg=account protocol not implemented;\n");
+      if (path == "/account_server.php" && (type.empty() || center.empty()))
+        respond(client, 400, "text/plain; charset=utf-8", "error=1;\n");
+      else
+        respond(client, 501, "text/plain; charset=utf-8",
+                "error=2;return_msg=authentication and game gateway are not implemented;\n");
     } else {
       respond(client, 404, "text/plain; charset=utf-8", "not found\n");
     }
