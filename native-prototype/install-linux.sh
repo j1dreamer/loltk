@@ -1,1 +1,35 @@
-IyEvdXNyL2Jpbi9lbnYgYmFzaApzZXQgLWV1byBwaXBlZmFpbAoKaWYgW1sgIiR7RVVJRH0iIC1uZSAwIF1dOyB0aGVuCiAgZWNobyAiUnVuIGFzIHJvb3Qgb24gdGhlIExpbnV4IFZQUy4iID4mMgogIGV4aXQgMQpmaQoKc2NyaXB0X2Rpcj0iJChjZCAiJChkaXJuYW1lICIke0JBU0hfU09VUkNFWzBdfSIpIiAmJiBwd2QpIgplbnZfZmlsZT0iL2V0Yy90dHl4L3JvdXRlLmVudiIKaWYgW1sgISAtZiAiJGVudl9maWxlIiBdXTsgdGhlbgogIGVjaG8gIkNyZWF0ZSAkZW52X2ZpbGUgZnJvbSByb3V0ZS5lbnYuZXhhbXBsZSBhbmQgc2V0IEdBTUVfSE9TVCBmaXJzdC4iID4mMgogIGV4aXQgMQpmaQoKIyBzaGVsbGNoZWNrIGRpc2FibGU9U0MxMDkwCnNldCAtYQpzb3VyY2UgIiRlbnZfZmlsZSIKc2V0ICthCmlmIFtbIC16ICIke0dBTUVfSE9TVDotfSIgXV07IHRoZW4KICBlY2hvICJHQU1FX0hPU1QgaXMgcmVxdWlyZWQgaW4gJGVudl9maWxlLiIgPiYyCiAgZXhpdCAxCmZpCgoiJHNjcmlwdF9kaXIvYnVpbGQuc2giCmdldGVudCBwYXNzd2QgdHR5eCA+L2Rldi9udWxsIHx8IHVzZXJhZGQgLS1zeXN0ZW0gLS1ob21lLWRpciAvbm9uZXhpc3RlbnQgLS1zaGVsbCAvdXNyL3NiaW4vbm9sb2dpbiB0dHl4Cmluc3RhbGwgLWQgLW8gcm9vdCAtZyByb290IC1tIDA3NTUgL29wdC90dHl4Cmluc3RhbGwgLWQgLW8gcm9vdCAtZyByb290IC1tIDA3NTUgL29wdC90dHl4L3d3dwppbnN0YWxsIC1vIHJvb3QgLWcgcm9vdCAtbSAwNzU1ICIkc2NyaXB0X2Rpci90dHl4LXJvdXRlLXNjYWZmb2xkIiAvb3B0L3R0eXgvdHR5eC1yb3V0ZS1zY2FmZm9sZAppbnN0YWxsIC1vIHJvb3QgLWcgcm9vdCAtbSAwNjQ0ICIkc2NyaXB0X2Rpci93d3cvbm90aWNlLnR4dCIgL29wdC90dHl4L3d3dy9ub3RpY2UudHh0Cmluc3RhbGwgLW8gcm9vdCAtZyByb290IC1tIDA2NDQgIiRzY3JpcHRfZGlyL3d3dy9wYXRjaC54bWwiIC9vcHQvdHR5eC93d3cvcGF0Y2gueG1sCmluc3RhbGwgLW8gcm9vdCAtZyByb290IC1tIDA2NDQgIiRzY3JpcHRfZGlyL3R0eXgtcm91dGUtc2NhZmZvbGQuc2VydmljZS5leGFtcGxlIiAvZXRjL3N5c3RlbWQvc3lzdGVtL3R0eXgtcm91dGUtc2NhZmZvbGQuc2VydmljZQpzeXN0ZW1jdGwgZGFlbW9uLXJlbG9hZApzeXN0ZW1jdGwgZW5hYmxlIC0tbm93IHR0eXgtcm91dGUtc2NhZmZvbGQuc2VydmljZQpzeXN0ZW1jdGwgLS1uby1wYWdlciAtLWZ1bGwgc3RhdHVzIHR0eXgtcm91dGUtc2NhZmZvbGQuc2VydmljZQo=
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ "${EUID}" -ne 0 ]]; then
+  echo "Run as root on the Linux VPS." >&2
+  exit 1
+fi
+
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+env_file="/etc/ttyx/route.env"
+if [[ ! -f "$env_file" ]]; then
+  echo "Create $env_file from route.env.example and set GAME_HOST first." >&2
+  exit 1
+fi
+
+# shellcheck disable=SC1090
+set -a
+source "$env_file"
+set +a
+if [[ -z "${GAME_HOST:-}" ]]; then
+  echo "GAME_HOST is required in $env_file." >&2
+  exit 1
+fi
+
+"$script_dir/build.sh"
+getent passwd ttyx >/dev/null || useradd --system --home-dir /nonexistent --shell /usr/sbin/nologin ttyx
+install -d -o root -g root -m 0755 /opt/ttyx
+install -d -o root -g root -m 0755 /opt/ttyx/www
+install -o root -g root -m 0755 "$script_dir/ttyx-route-scaffold" /opt/ttyx/ttyx-route-scaffold
+install -o root -g root -m 0644 "$script_dir/www/notice.txt" /opt/ttyx/www/notice.txt
+install -o root -g root -m 0644 "$script_dir/www/patch.xml" /opt/ttyx/www/patch.xml
+install -o root -g root -m 0644 "$script_dir/ttyx-route-scaffold.service.example" /etc/systemd/system/ttyx-route-scaffold.service
+systemctl daemon-reload
+systemctl enable --now ttyx-route-scaffold.service
+systemctl --no-pager --full status ttyx-route-scaffold.service
