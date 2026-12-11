@@ -1,1 +1,21 @@
-W1VuaXRdCkRlc2NyaXB0aW9uPVRUWVggV2luZG93cyBnYW1lIGNvcmUgdW5kZXIgV2luZSBjb21wYXRpYmlsaXR5CkFmdGVyPW5ldHdvcmsudGFyZ2V0IG1hcmlhZGIuc2VydmljZQpSZXF1aXJlcz1tYXJpYWRiLnNlcnZpY2UKCltTZXJ2aWNlXQpUeXBlPXNpbXBsZQpVc2VyPXR0eXgKR3JvdXA9dHR5eApFbnZpcm9ubWVudEZpbGU9L2V0Yy90dHl4L3dpbmUtY29yZS5lbnYKRXhlY1N0YXJ0PS91c3IvYmluL2VudiBiYXNoIC9vcHQvdHR5eC93aW5lLWNvbXBhdC9ydW4tY29yZS5zaApSZXN0YXJ0PW9uLWZhaWx1cmUKUmVzdGFydFNlYz01Ck5vTmV3UHJpdmlsZWdlcz10cnVlClByaXZhdGVUbXA9dHJ1ZQpQcm90ZWN0U3lzdGVtPXN0cmljdApQcm90ZWN0SG9tZT10cnVlClJlYWRXcml0ZVBhdGhzPS9vcHQvdHR5eC9TZXJ2ZXIgL3Zhci9saWIvdHR5eC13aW5lIC92YXIvbG9nL3R0eXgtd2luZQoKW0luc3RhbGxdCldhbnRlZEJ5PW11bHRpLXVzZXIudGFyZ2V0Cg==
+[Unit]
+Description=TTYX Windows game core under Wine compatibility
+After=network.target mariadb.service
+Requires=mariadb.service
+
+[Service]
+Type=simple
+User=ttyx
+Group=ttyx
+EnvironmentFile=/etc/ttyx/wine-core.env
+ExecStart=/usr/bin/env bash /opt/ttyx/wine-compat/run-core.sh
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/ttyx/Server /var/lib/ttyx-wine /var/log/ttyx-wine
+
+[Install]
+WantedBy=multi-user.target
