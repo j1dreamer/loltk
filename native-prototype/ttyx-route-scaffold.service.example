@@ -1,0 +1,19 @@
+[Unit]
+Description=TTYX route discovery scaffold (not a game server)
+After=network.target
+
+[Service]
+Type=simple
+User=ttyx
+Group=ttyx
+EnvironmentFile=/etc/ttyx/route.env
+ExecStart=/opt/ttyx/ttyx-route-scaffold
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/ttyx
+
+[Install]
+WantedBy=multi-user.target
