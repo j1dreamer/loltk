@@ -13,13 +13,13 @@ This repository does not port or run that core. It only builds the discovery HTT
 1. Build and install the discovery scaffold on a Linux VPS with a C++20 compiler.
 2. Set `GAME_HOST` to the public DNS name and keep the HTTP listener on loopback.
 3. Put a TLS reverse proxy in front of the HTTP listener.
-4. Do not point real clients at this scaffold as a playable server: account route returns 501 and there is no TCP game gateway.
-5. Porting gameplay requires the native source/protocol documentation for the supplied Windows core.
+4. Do not point real clients at this scaffold as a playable server: login/auth routes return 501 and there is no TCP game gateway.
+5. Porting gameplay requires the native source for the supplied Windows core or a protocol specification/owner-authorized packet capture.
 
-`native-prototype/` is a C++20 HTTP route scaffold only, based on observed client strings. It does not implement the proprietary game protocol. It builds natively on Linux, but does not make the clients playable.
+`native-prototype/` is a C++20 HTTP bootstrap service only. It serves health, server-list XML, notice text, and an empty patch manifest. It does not implement the proprietary game protocol. See `native-prototype/PROTOCOL-STATUS.md` for evidence and the missing inputs for a clean-room gateway.
 
 `native-prototype/install-linux.sh` installs only this route scaffold as a systemd service. It does not install the closed-source game core.
 
 ## Current validation status
 
-The C++20 scaffold compiles on this Linux VM and its offline XML output parses. The managed runtime denies `socket()` with `Operation not permitted`, so no live HTTP listener or client connection can be verified here. The Windows game core is not present in this repository scaffold and cannot be run natively on Linux from these files.
+The C++20 bootstrap service compiles on this Linux VM. The managed runtime denies `socket()` with `Operation not permitted`, so no live HTTP listener or client connection can be verified here. The supplied server binaries are Windows PE32 files without matching source or a protocol specification; they are not included in this public repository and cannot be run natively on Linux from available source.
