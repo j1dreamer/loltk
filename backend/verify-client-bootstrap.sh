@@ -3,6 +3,7 @@ set -Eeuo pipefail
 
 base_url="${1:-http://103.232.122.74:8089}"
 base_url="${base_url%/}"
+expected_http_base="${EXPECTED_GAME_HTTP_BASE:-$base_url}"
 tmp_dir="$(mktemp -d)"
 trap 'rm -rf "$tmp_dir"' EXIT
 
@@ -21,13 +22,13 @@ fetch_200 "$base_url/server_apk.xml" "$tmp_dir/server.xml"
 fetch_200 "$base_url/patch/notice.txt" "$tmp_dir/notice.txt"
 fetch_200 "$base_url/patch/patch.xml" "$tmp_dir/patch.xml"
 
-python3 - "$base_url" "$tmp_dir/server.xml" "$tmp_dir/patch.xml" <<'PY'
+python3 - "$base_url" "$expected_http_base" "$tmp_dir/server.xml" "$tmp_dir/patch.xml" <<'PY'
 import sys
 import urllib.request
 import xml.etree.ElementTree as ET
 import zlib
 
-base, server_path, manifest_path = sys.argv[1:]
+base, expected_http_base, server_path, manifest_path = sys.argv[1:]
 
 def check_head(url):
     request = urllib.request.Request(
@@ -52,9 +53,9 @@ assert len(rows) == 1, f"expected one game server, found {len(rows)}"
 row = rows[0]
 assert row.get("url") == "103.232.122.74", f"unexpected game IP: {row.get('url')}"
 assert row.get("port") == "8902", f"unexpected game port: {row.get('port')}"
-assert row.get("noticeUrl") == base + "/patch/notice.txt", f"notice URL is not the direct HTTP origin: {row.get('noticeUrl')}"
-assert row.get("patchproxy") == base + "/patch/patch.xml", f"patch URL is not the direct HTTP origin: {row.get('patchproxy')}"
-print(f"PASS server list: game TCP {row.get('url')}:{row.get('port')}; update URLs use {base}")
+assert row.get("noticeUrl") == expected_http_base + "/patch/notice.txt", f"notice URL is not the expected direct HTTP origin: {row.get('noticeUrl')}"
+assert row.get("patchproxy") == expected_http_base + "/patch/patch.xml", f"patch URL is not the expected direct HTTP origin: {row.get('patchproxy')}"
+print(f"PASS server list: game TCP {row.get('url')}:{row.get('port')}; update URLs use {expected_http_base}")
 
 manifest = ET.parse(manifest_path).getroot()
 versions = manifest.findall("version")

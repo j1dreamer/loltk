@@ -101,8 +101,10 @@ fi
 
 cd "$install_dir/backend"
 docker compose --env-file .env up -d --build
-# nginx.conf is bind-mounted, so recreate Nginx after source updates to guarantee
-# the container loads the current routing configuration.
-docker compose --env-file .env up -d --force-recreate nginx
-echo "HTTP services deployed. Local health check:"
-curl --fail --silent --show-error http://127.0.0.1:8088/healthz
+# Recreate both proxies because they may retain the old route_api container address.
+docker compose --env-file .env up -d --force-recreate nginx game_http
+echo "Game HTTP health check:"
+curl --fail --silent --show-error http://127.0.0.1:8089/healthz
+expected_http_base="${GAME_HTTP_BASE_URL:-http://${GAME_HOST}:8089}"
+echo "Verifying HEAD and GET for the complete client update chain:"
+EXPECTED_GAME_HTTP_BASE="$expected_http_base" bash "$install_dir/backend/verify-client-bootstrap.sh" http://127.0.0.1:8089
