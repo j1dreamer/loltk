@@ -101,8 +101,9 @@ without changing their data, rotates the game DB password, updates the private
 core configuration and Wine ODBC DSNs, and starts the service. It refuses
 case-colliding uppercase base tables or views that point somewhere else.
 
-This verifies the database-name compatibility and service startup. A listening
-gateway alone does not prove that the mobile client can authenticate and enter
+This verifies the database-name compatibility, checks the newly started gateway
+listener, and scans fresh manager/mail logs for table/column errors. A listening
+gateway still does not prove that the mobile client can authenticate and enter
 a game session. Keep diagnostic output private and redact any database
 connection details before sharing logs.
 
