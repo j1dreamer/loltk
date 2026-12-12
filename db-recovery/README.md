@@ -1,38 +1,15 @@
 # Recover and import the game databases
 
-This branch contains scripts only. The original database archive is not committed
-because it contains database records. Keep the archive private.
+This branch includes scripts and an encrypted copy of the supplied MySQL 5.5.20 data directory. The decrypted DB data stays private on the VPS.
 
-The package contains a MySQL 5.5.20 datadir. Convert a copy in an isolated
-network-disabled MySQL 5.5.62 container; do not copy its files into the live
-MariaDB datadir.
-
-On the VPS, transfer the archive to
-`/opt/loltk/mysql-5.5.20-datadir.tar.gz`, then run:
+Run this on the VPS from an interactive SSH terminal:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/j1dreamer/loltk/db-transfer-20261212/db-recovery/mysql55-export.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/j1dreamer/loltk/db-transfer-20261212/db-recovery/recover-and-import.sh | sudo bash
 ```
 
-The exporter verifies the SHA-256 and writes
-`/opt/loltk/db-recovery/game-databases.sql.gz`. It does not alter MariaDB.
+The script downloads and verifies the encrypted bundle, prompts for the private decryption key, converts a copy through an isolated MySQL 5.5.62 Docker container, then asks you to type `IMPORT GAME DATA` before importing into local MariaDB. It refuses to overwrite an existing recovery directory or merge into existing game schemas.
 
-Install the MariaDB client if needed:
+Keep the decryption key private. The public bundle is encrypted; never put the key in this repository. The script checks whether the deployed account API can query `hp_account_head.t_mall_account`.
 
-```sh
-sudo apt-get update && sudo apt-get install -y mariadb-client
-```
-
-Then import the dump:
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/j1dreamer/loltk/db-transfer-20261212/db-recovery/import-game-databases.sh | sudo bash
-```
-
-The importer checks for existing schemas, asks for the exact confirmation
-`IMPORT GAME DATA`, then imports through the local MariaDB root socket. It
-refuses to merge into existing schemas. The last step checks if the deployed
-account API can query `hp_account_head.t_mall_account`.
-
-A successful import is only DB recovery. It does not prove game login or a
-playable session; the Wine game core and the client protocol still need to work.
+A successful DB import is only one prerequisite. It does not prove client login, game-core operation, or a playable session.
