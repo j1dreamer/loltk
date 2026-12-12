@@ -14,8 +14,67 @@ fi
 for tool in curl tar; do
   command -v "$tool" >/dev/null 2>&1 || { echo "Missing required command: $tool" >&2; exit 1; }
 done
+install_docker_apt() {
+  if [[ "$(id -u)" -ne 0 ]]; then
+    echo "Docker is missing. Run this installer as root (sudo bash) to install it." >&2
+    exit 1
+  fi
+  if ! command -v apt-get >/dev/null 2>&1 || ! command -v apt-cache >/dev/null 2>&1; then
+    echo "Automatic Docker setup supports Debian/Ubuntu only. Install Docker Engine and Compose v2 for this distro, then rerun." >&2
+    exit 1
+  fi
+  . /etc/os-release
+  case "${ID:-}" in
+    debian|ubuntu) ;;
+    *)
+      echo "Automatic Docker setup supports Debian/Ubuntu; detected ${ID:-unknown}. Install Docker Engine and Compose v2, then rerun." >&2
+      exit 1
+      ;;
+  esac
+
+  export DEBIAN_FRONTEND=noninteractive
+  apt-get update
+  package_has_candidate() {
+    apt-cache policy "$1" 2>/dev/null | awk '/Candidate:/ { if ($2 != "(none)") found=1 } END { exit !found }'
+  }
+  if package_has_candidate docker.io && package_has_candidate docker-compose-v2; then
+    apt-get install -y docker.io docker-compose-v2 ca-certificates curl
+  else
+    local arch codename keyring
+    arch="$(dpkg --print-architecture)"
+    codename="${VERSION_CODENAME:-}"
+    if [[ -z "$codename" ]]; then
+      echo "Cannot identify the Debian/Ubuntu release codename. Install Docker Engine and Compose v2 manually." >&2
+      exit 1
+    fi
+    apt-get install -y ca-certificates curl
+    keyring=/etc/apt/keyrings/docker.asc
+    install -m 0755 -d /etc/apt/keyrings
+    curl --fail --location --silent --show-error "https://download.docker.com/linux/${ID}/gpg" -o "$keyring"
+    chmod a+r "$keyring"
+    printf 'deb [arch=%s signed-by=%s] https://download.docker.com/linux/%s %s stable\n' \
+      "$arch" "$keyring" "$ID" "$codename" > /etc/apt/sources.list.d/docker.list
+    apt-get update
+    apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+  fi
+  if command -v systemctl >/dev/null 2>&1; then
+    systemctl enable --now docker
+  fi
+}
+
+if ! command -v docker >/dev/null 2>&1 || ! docker compose version >/dev/null 2>&1; then
+  echo "Installing Docker Engine and Compose v2..."
+  install_docker_apt
+fi
+if command -v systemctl >/dev/null 2>&1; then
+  systemctl enable --now docker
+fi
 if ! docker compose version >/dev/null 2>&1; then
-  echo "Docker Engine and its Compose plugin are required. Install them, then rerun this script." >&2
+  echo "Docker is installed but Compose v2 is unavailable. Check the package installation and rerun." >&2
+  exit 1
+fi
+if ! docker info >/dev/null 2>&1; then
+  echo "Docker is installed but the daemon is not reachable. Check: systemctl status docker" >&2
   exit 1
 fi
 
