@@ -3,7 +3,6 @@ set -Eeuo pipefail
 
 service_user="ttyx"
 wine_prefix="/var/lib/ttyx-wine/prefix"
-env_file="/etc/ttyx/wine-core.env"
 service_name="ttyx-wine-core.service"
 
 if [[ "$(id -u)" -ne 0 ]]; then
