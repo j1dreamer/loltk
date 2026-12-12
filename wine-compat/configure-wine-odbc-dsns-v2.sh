@@ -57,13 +57,13 @@ reg_file="$tmp/odbc-dsns.reg"
   printf '"APILevel"="2"\n"ConnectFunctions"="YYY"\n"DriverODBCVer"="03.51"\n"FileUsage"="0"\n"SQLLevel"="1"\n\n'
   printf '[HKEY_LOCAL_MACHINE\\Software\\ODBC\\ODBCINST.INI\\ODBC Drivers]\n'
   printf '"%s"="Installed"\n\n' "$driver_name"
-  printf '[HKEY_LOCAL_MACHINE\\Software\\ODBC\\ODBC.INI\\ODBC Data Sources]\\n'
+  printf '[HKEY_LOCAL_MACHINE\\Software\\ODBC\\ODBC.INI\\ODBC Data Sources]\n'
   for schema in "${schemas[@]}"; do
-    printf '"%s"="%s"\\n' "$schema" "$driver_name"
+    printf '"%s"="%s"\n' "$schema" "$driver_name"
   done
   for schema in "${schemas[@]}"; do
-    printf '\\n[HKEY_LOCAL_MACHINE\\Software\\ODBC\\ODBC.INI\\%s]\\n' "$schema"
-    printf '"Driver"="%s"\\n"SERVER"="%s"\\n"PORT"="%s"\\n"UID"="%s"\\n"PWD"="%s"\\n"DATABASE"="%s"\\n"OPTION"="67108864"\\n' "$driver_reg" "$db_host_reg" "$DB_PORT" "$db_user_reg" "$db_pass_reg" "$schema"
+    printf '\n[HKEY_LOCAL_MACHINE\\Software\\ODBC\\ODBC.INI\\%s]\n' "$schema"
+    printf '"Driver"="%s"\n"SERVER"="%s"\n"PORT"="%s"\n"UID"="%s"\n"PWD"="%s"\n"DATABASE"="%s"\n"OPTION"="67108864"\n' "$driver_reg" "$db_host_reg" "$DB_PORT" "$db_user_reg" "$db_pass_reg" "$schema"
   done
   printf '[HKEY_CURRENT_USER\\Software\\ODBC\\ODBC.INI\\ODBC Data Sources]\n'
   for schema in "${schemas[@]}"; do
