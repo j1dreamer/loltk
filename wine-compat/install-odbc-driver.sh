@@ -12,7 +12,7 @@ if [[ "$(id -u)" -ne 0 ]]; then
   echo "Run as root: curl -fsSL https://raw.githubusercontent.com/j1dreamer/loltk/db-transfer-20261212/wine-compat/install-odbc-driver.sh | sudo bash" >&2
   exit 1
 fi
-for bin in curl sha256sum xz runuser wine xvfb-run; do
+for bin in curl sha256sum xz runuser wine xvfb-run apt-get; do
   command -v "$bin" >/dev/null 2>&1 || { echo "Missing dependency: $bin" >&2; exit 1; }
 done
 getent passwd "$service_user" >/dev/null || {
@@ -35,6 +35,14 @@ xz -dc "$tmp/$asset" > "$tmp/odbc.msi"
 chmod 0644 "$tmp/odbc.msi"
 
 install -d -o "$service_user" -g "$service_user" "$(dirname "$wine_prefix")" "$wine_prefix"
+if ! command -v winetricks >/dev/null 2>&1; then
+  echo "Installing winetricks for the original Visual C++ 2010 x86 runtime..."
+  apt-get update
+  DEBIAN_FRONTEND=noninteractive apt-get install -y winetricks
+fi
+echo "Installing the Visual C++ 2010 x86 runtime into the ttyx Wine prefix..."
+runuser -u "$service_user" -- env WINEPREFIX="$wine_prefix" WINEDEBUG=-all \
+  xvfb-run -a winetricks -q vcrun2010
 echo "Installing the 32-bit ODBC driver into the ttyx Wine prefix..."
 runuser -u "$service_user" -- env WINEPREFIX="$wine_prefix" WINEDEBUG=-all \
   xvfb-run -a wine msiexec /i "$tmp/odbc.msi" /qn /norestart

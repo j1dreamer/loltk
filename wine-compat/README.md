@@ -26,11 +26,9 @@ sudo bash /opt/loltk/wine-compat/install-linux.sh
 
 This creates a restricted `ttyx` service account, installs `/etc/ttyx/wine-core.env` and the systemd unit, and gives the service account ownership of `/opt/loltk/Server`. It checks that the five expected executables and component folders exist before changing ownership.
 
-Install VC++ 2010 into the service account's Wine prefix, then install the supplied MySQL Connector/ODBC 5.1.5 driver:
+The helper installs VC++ 2010 (using `winetricks`) and the supplied MySQL Connector/ODBC 5.1.5 driver into the service account's Wine prefix:
 
 ```sh
-sudo install -d -o ttyx -g ttyx /var/lib/ttyx-wine/prefix
-sudo -u ttyx env WINEPREFIX=/var/lib/ttyx-wine/prefix winetricks -q vcrun2010
 curl -fsSL https://raw.githubusercontent.com/j1dreamer/loltk/db-transfer-20261212/wine-compat/install-odbc-driver.sh | sudo bash
 ```
 
