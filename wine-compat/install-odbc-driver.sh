@@ -35,17 +35,24 @@ xz -dc "$tmp/$asset" > "$tmp/odbc.msi"
 chmod 0644 "$tmp/odbc.msi"
 
 install -d -o "$service_user" -g "$service_user" "$(dirname "$wine_prefix")" "$wine_prefix"
+run_as_ttyx() {
+  runuser -u "$service_user" -- /bin/bash -c '
+    export HOME="$1"
+    export WINEPREFIX="$2" WINEDEBUG=-all
+    shift 2
+    cd "$HOME" || exit 1
+    exec xvfb-run -a "$@"
+  ' _ /var/lib/ttyx-wine "$wine_prefix" "$@"
+}
 if ! command -v winetricks >/dev/null 2>&1; then
   echo "Installing winetricks for the original Visual C++ 2010 x86 runtime..."
   apt-get update
   DEBIAN_FRONTEND=noninteractive apt-get install -y winetricks
 fi
 echo "Installing the Visual C++ 2010 x86 runtime into the ttyx Wine prefix..."
-runuser -u "$service_user" -- env WINEPREFIX="$wine_prefix" WINEDEBUG=-all \
-  HOME=/var/lib/ttyx-wine xvfb-run -a winetricks -q vcrun2010
+run_as_ttyx winetricks -q vcrun2010
 echo "Installing the 32-bit ODBC driver into the ttyx Wine prefix..."
-runuser -u "$service_user" -- env WINEPREFIX="$wine_prefix" WINEDEBUG=-all \
-  HOME=/var/lib/ttyx-wine xvfb-run -a wine msiexec /i "$tmp/odbc.msi" /qn /norestart
+run_as_ttyx wine msiexec /i "$tmp/odbc.msi" /qn /norestart
 
 driver_file="$(find "$wine_prefix/drive_c" -type f -iname 'myodbc5.dll' -print -quit 2>/dev/null || true)"
 if [[ -z "$driver_file" ]]; then
