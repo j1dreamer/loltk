@@ -86,8 +86,16 @@ int main() {
   const std::string listen_addr = env("LISTEN_ADDR", "127.0.0.1");
   const std::string static_dir = env("STATIC_DIR", "./www");
   const std::string public_base = env("PUBLIC_BASE_URL", ("https://" + host).c_str());
+  const std::string default_game_http_base = "http://" + host + ":8089";
+  const std::string game_http_base = env("GAME_HTTP_BASE_URL", default_game_http_base.c_str());
   if (public_base.empty() || public_base.find_first_of("\r\n\"<>") != std::string::npos) {
     std::cerr << "Invalid PUBLIC_BASE_URL\n";
+    return 2;
+  }
+  if (game_http_base.rfind("http://", 0) != 0 ||
+      game_http_base.find_first_of("\r\n\"<>") != std::string::npos ||
+      game_http_base.back() == '/') {
+    std::cerr << "GAME_HTTP_BASE_URL must be an http:// origin without a trailing slash\n";
     return 2;
   }
 
@@ -95,10 +103,10 @@ int main() {
     std::cout << "<?xml version=\"1.0\" encoding=\"utf-8\" ?>\n<root>\n"
               << "  <r id=\"1\" area=\"1区\" name=\"天天英雄\" url=\"" << xml_escape(host)
               << "\" port=\"" << game_port << "\" state=\"1\" channel=\"dev\""
-              << " noticeUrl=\"" << xml_escape(public_base) << "/patch/notice.txt\""
+              << " noticeUrl=\"" << xml_escape(game_http_base) << "/patch/notice.txt\""
               << " ucloginproxy=\"" << xml_escape(public_base)
               << "/login_query.php?sid=%s&amp;userId=%s&amp;centerType=%s\""
-              << " patchproxy=\"" << xml_escape(public_base) << "/patch/patch.xml\"/>\n</root>\n";
+              << " patchproxy=\"" << xml_escape(game_http_base) << "/patch/patch.xml\"/>\n</root>\n";
     return 0;
   }
 
@@ -135,10 +143,10 @@ int main() {
       xml << "<?xml version=\"1.0\" encoding=\"utf-8\" ?>\n<root>\n"
           << "  <r id=\"1\" area=\"1区\" name=\"天天英雄\" url=\"" << xml_escape(host)
           << "\" port=\"" << game_port << "\" state=\"1\" channel=\"dev\""
-              << " noticeUrl=\"" << xml_escape(public_base) << "/patch/notice.txt\""
+              << " noticeUrl=\"" << xml_escape(game_http_base) << "/patch/notice.txt\""
               << " ucloginproxy=\"" << xml_escape(public_base)
           << "/login_query.php?sid=%s&amp;userId=%s&amp;centerType=%s\""
-              << " patchproxy=\"" << xml_escape(public_base) << "/patch/patch.xml\"/>\n</root>\n";
+              << " patchproxy=\"" << xml_escape(game_http_base) << "/patch/patch.xml\"/>\n</root>\n";
       respond(client, 200, "application/xml; charset=utf-8", xml.str());
     } else if (path == "/patch/notice.txt" || path == "/game/notice.txt") {
       const auto body = read_file(static_dir + "/notice.txt");
