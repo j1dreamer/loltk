@@ -52,6 +52,15 @@ This creates an empty `hp_mall_head` placeholder because the supplied source
 has no mall schema; shop features may need their original tables. It keeps the
 MariaDB listener on the private Docker bridge address `172.17.0.1`.
 
+Register the Windows ODBC driver and DSNs used by the core in its Wine prefix:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/j1dreamer/loltk/db-transfer-20261212/wine-compat/configure-wine-odbc-dsns.sh | sudo bash
+```
+
+This reads the private DB credentials from `/etc/ttyx/game-db.env`, writes the
+five schema DSNs into the ttyx Wine registry, and restarts the core.
+
 Review `/etc/ttyx/wine-core.env`, then start the service:
 
 ```sh
