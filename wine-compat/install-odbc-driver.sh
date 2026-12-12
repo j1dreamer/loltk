@@ -12,7 +12,7 @@ if [[ "$(id -u)" -ne 0 ]]; then
   echo "Run as root: curl -fsSL https://raw.githubusercontent.com/j1dreamer/loltk/db-transfer-20261212/wine-compat/install-odbc-driver.sh | sudo bash" >&2
   exit 1
 fi
-for bin in curl sha256sum xz runuser wine xvfb-run apt-get; do
+for bin in curl sha256sum xz runuser wine xvfb-run apt-get usermod getent cut; do
   command -v "$bin" >/dev/null 2>&1 || { echo "Missing dependency: $bin" >&2; exit 1; }
 done
 getent passwd "$service_user" >/dev/null || {
@@ -34,13 +34,19 @@ printf '%s  %s\n' "$asset_sha" "$tmp/$asset" | sha256sum -c -
 xz -dc "$tmp/$asset" > "$tmp/odbc.msi"
 chmod 0644 "$tmp/odbc.msi"
 
-install -d -o "$service_user" -g "$service_user" "$(dirname "$wine_prefix")" "$wine_prefix"
+install -d -o "$service_user" -g "$service_user" /var/lib/ttyx-wine "$wine_prefix"
+ttyx_home="$(getent passwd "$service_user" | cut -d: -f6)"
+if [[ "$ttyx_home" != "/var/lib/ttyx-wine" ]]; then
+  echo "Correcting ttyx's home directory from $ttyx_home to /var/lib/ttyx-wine..."
+  usermod --home /var/lib/ttyx-wine "$service_user"
+fi
 run_as_ttyx() {
-  runuser -u "$service_user" -- /bin/bash -c '
+  runuser --login --user "$service_user" -- /bin/bash -c '
     export HOME="$1"
     export WINEPREFIX="$2" WINEDEBUG=-all
     shift 2
     cd "$HOME" || exit 1
+    printf "Running as %s with HOME=%s\\n" "$(id -un)" "$HOME"
     exec xvfb-run -a "$@"
   ' _ /var/lib/ttyx-wine "$wine_prefix" "$@"
 }
