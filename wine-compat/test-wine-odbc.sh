@@ -92,7 +92,8 @@ For Each dsn In dsns
   cn.Close
 Next
 WScript.Echo "PASS: all five ODBC DSNs, SELECT 1, and t_guild checks succeeded."
-WScript.Quit 0VBS
+WScript.Quit 0
+VBS
 chown "$service_user:$service_user" "$probe"
 chmod 0600 "$probe"
 
