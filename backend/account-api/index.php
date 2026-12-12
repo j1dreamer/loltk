@@ -137,7 +137,7 @@ function handleLoginQuery(PDO $db): never
     }
 
     [$gameAccount, $gamePassword] = syncGameAccount($userId, '');
-    reply("error=0;{$gameAccount};{$gamePassword};\\n");
+    reply("error=0;{$gameAccount};{$gamePassword};\n");
 }
 
 function syncGameAccount(string $username, string $pushId): array
