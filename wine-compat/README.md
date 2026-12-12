@@ -61,6 +61,16 @@ curl -fsSL https://raw.githubusercontent.com/j1dreamer/loltk/db-transfer-2026121
 This reads the private DB credentials from `/etc/ttyx/game-db.env`, writes the
 five schema DSNs as both user and system entries in the ttyx Wine registry, then explicitly verifies the system DSN catalog, and restarts the core.
 
+Before troubleshooting the game client, run the read-only Wine/ODBC smoke test:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/j1dreamer/loltk/db-transfer-20261212/wine-compat/test-wine-odbc.sh | sudo bash
+```
+
+It checks the driver/DSN registry, opens `hp_game_head` through MDAC/ODBC,
+runs `SELECT 1`, and confirms `t_guild` exists. It does not modify the
+database.
+
 Review `/etc/ttyx/wine-core.env`, then start the service:
 
 ```sh
