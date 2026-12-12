@@ -9,7 +9,7 @@ service_user="ttyx"
 asset="mysql-connector-odbc-5.1.5-win32.msi.xz"
 
 if [[ "$(id -u)" -ne 0 ]]; then
-  echo "Run as root: curl -fsSL https://raw.githubusercontent.com/j1dreamer/loltk/db-transfer-20261212/wine-compat/install-odbc-driver.sh | sudo bash" >&2
+  echo "Run as root: curl -fsSL https://raw.githubusercontent.com/j1dreamer/loltk/db-transfer-20261212/wine-compat/install-odbc-driver-v2.sh | sudo bash" >&2
   exit 1
 fi
 for bin in curl sha256sum xz runuser wine xvfb-run apt-get usermod getent cut; do
@@ -41,7 +41,7 @@ if [[ "$ttyx_home" != "/var/lib/ttyx-wine" ]]; then
   usermod --home /var/lib/ttyx-wine "$service_user"
 fi
 run_as_ttyx() {
-  runuser --login "$service_user" -- /bin/bash -c '
+  runuser -u "$service_user" -- /bin/bash -c '
     export HOME="$1"
     export WINEPREFIX="$2" WINEDEBUG=-all
     shift 2
