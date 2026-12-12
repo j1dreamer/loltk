@@ -32,7 +32,13 @@ The helper downloads and installs the Microsoft VC++ 2010 x86 redistributable di
 curl -fsSL https://raw.githubusercontent.com/j1dreamer/loltk/db-transfer-20261212/wine-compat/install-odbc-driver-v3.sh | sudo bash
 ```
 
-The ODBC installer reconstructs the supplied 32-bit MySQL Connector/ODBC 5.1.5 MSI and verifies its SHA-256. The script installs it into the `ttyx` Wine prefix and checks that its driver DLL is present. It avoids the stale VC++ checksum in old Winetricks catalogs. The example `.reg` file contains old root
+The ODBC installer reconstructs the supplied 32-bit MySQL Connector/ODBC 5.1.5 MSI and verifies its SHA-256. The script installs it into the `ttyx` Wine prefix and checks that its driver DLL is present. It avoids the stale VC++ checksum in old Winetricks catalogs. If `servermail.log` or `servermanager.log` reports `unimplemented function odbc32.dll.SQLConnectA`, install the Windows ODBC manager and set its Wine DLL override:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/j1dreamer/loltk/db-transfer-20261212/wine-compat/install-odbc-manager.sh | sudo bash
+```
+
+The helper installs MDAC 2.8 into the existing prefix and restarts the core service. The example `.reg` file contains old root
 credentials and should not be imported as-is.
 
 After the game schemas and stored routines are present, configure a scoped
