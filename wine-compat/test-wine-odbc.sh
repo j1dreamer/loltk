@@ -42,7 +42,7 @@ chown "$service_user:$service_user" "$tmp"
 chmod 0700 "$tmp"
 trap 'rm -rf "$tmp"' EXIT
 probe="$tmp/test-odbc.vbs"
-cat > "$probe" <<'VBS'
+cat > "$probe" <<VBS
 On Error Resume Next
 Dim cn, rs, state, nativeError
 Set cn = CreateObject("ADODB.Connection")
