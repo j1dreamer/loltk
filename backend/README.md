@@ -6,13 +6,15 @@ The historical PHP wrapper delegated account operations to an external OpenID sy
 
 ## Deploy on a VPS
 
-The VPS needs Docker Engine with the Compose plugin, an already migrated compatible MySQL/MariaDB database, and a TLS proxy. For a first install, download and run the installer:
+The VPS needs Docker Engine with the Compose v2 plugin, an already migrated compatible MySQL/MariaDB database, and a TLS proxy. On Debian/Ubuntu, install the distro packages for Docker and Compose first (package names vary by release; common names are `docker.io` and `docker-compose-v2`), then enable Docker. The installer checks that `docker compose` works before it changes files.
+
+For a first install, download and run the installer:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/j1dreamer/loltk/main/backend/deploy.sh | sudo bash
 ```
 
-The installer places the sanitized project in `/opt/loltk`. On first run it creates `/opt/loltk/backend/.env` from the example, stops before starting services, and prints the setup step. Configure a dedicated database account that can access only the game account database, then run:
+The installer places the sanitized project in `/opt/loltk`. On first run it creates `/opt/loltk/backend/.env` from the example, stops before starting services, and prints the setup step. Configure a dedicated database account that can access only the game account database, allow the Docker host gateway to reach MySQL without exposing MySQL publicly, and then run:
 
 ```sh
 sudoedit /opt/loltk/backend/.env
