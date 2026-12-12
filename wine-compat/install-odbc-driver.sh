@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+repo_raw="https://raw.githubusercontent.com/j1dreamer/loltk/db-transfer-20261212/wine-compat/assets"
+asset_sha="afa8ddddc102f76629cab9b498f69d64ae810eb6056e7b880a46a921333169bf"
+core_root="/opt/loltk"
+wine_prefix="/var/lib/ttyx-wine/prefix"
+service_user="ttyx"
+asset="mysql-connector-odbc-5.1.5-win32.msi.xz"
+
+if [[ "$(id -u)" -ne 0 ]]; then
+  echo "Run as root: curl -fsSL https://raw.githubusercontent.com/j1dreamer/loltk/db-transfer-20261212/wine-compat/install-odbc-driver.sh | sudo bash" >&2
+  exit 1
+fi
+for bin in curl sha256sum xz runuser wine xvfb-run; do
+  command -v "$bin" >/dev/null 2>&1 || { echo "Missing dependency: $bin" >&2; exit 1; }
+done
+getent passwd "$service_user" >/dev/null || {
+  echo "Missing service account ttyx; install the Wine core service first." >&2
+  exit 1
+}
+[[ -d "$core_root/Server" ]] || { echo "Missing $core_root/Server; extract the core archive first." >&2; exit 1; }
+
+tmp="$(mktemp -d /tmp/loltk-odbc.XXXXXX)"
+trap 'rm -rf "$tmp"' EXIT
+chmod 0755 "$tmp"
+echo "Downloading the original MySQL Connector/ODBC 5.1.5 x86 installer..."
+for part in 00 01 02 03 04 05; do
+  curl --fail --location --silent --show-error "$repo_raw/$asset.part$part" -o "$tmp/$asset.part$part"
+done
+cat "$tmp/$asset.part00" "$tmp/$asset.part01" "$tmp/$asset.part02" \
+  "$tmp/$asset.part03" "$tmp/$asset.part04" "$tmp/$asset.part05" > "$tmp/$asset"
+printf '%s  %s\n' "$asset_sha" "$tmp/$asset" | sha256sum -c -
+xz -dc "$tmp/$asset" > "$tmp/odbc.msi"
+chmod 0644 "$tmp/odbc.msi"
+
+install -d -o "$service_user" -g "$service_user" "$(dirname "$wine_prefix")" "$wine_prefix"
+echo "Installing the 32-bit ODBC driver into the ttyx Wine prefix..."
+runuser -u "$service_user" -- env WINEPREFIX="$wine_prefix" WINEDEBUG=-all \
+  xvfb-run -a wine msiexec /i "$tmp/odbc.msi" /qn /norestart
+
+driver_file="$(find "$wine_prefix/drive_c" -type f -iname 'myodbc5.dll' -print -quit 2>/dev/null || true)"
+if [[ -z "$driver_file" ]]; then
+  echo "MSI returned, but myodbc5.dll was not found under $wine_prefix/drive_c." >&2
+  exit 1
+fi
+echo "MySQL ODBC driver installed: $driver_file"
+echo "Next, set coreconfig.xml DB host/credentials and confirm MariaDB grants before starting ttyx-wine-core.service."
