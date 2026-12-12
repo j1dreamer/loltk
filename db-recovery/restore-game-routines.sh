@@ -4,11 +4,11 @@ set -Eeuo pipefail
 # Recover stored routines from the supplied MySQL 5.5.20 system table and
 # install only routines into the already-imported MariaDB game schemas.
 repo_raw="https://raw.githubusercontent.com/j1dreamer/loltk/db-transfer-20261212/db-recovery"
-encrypted_sha="022f8e5bdf0fc457f956166966a49d6e76eabd208c157650bc2d7dd1cf226e6c"
-archive_sha="b5b705bd820f4f77f4d78494ce3798dae365bcdd768d24c4773facd6b4e6f5e4"
+encrypted_sha="dea75bab231c066fe6bbed20eb05c673f4dea3b23b2cee90e9508226c5389ed8"
+archive_sha="0bb77c58c8e8edc1d2cf6bb427b10bc127f4b6457227eecae6e560878139b470"
 base="/opt/loltk/db-recovery-routines-full"
-encrypted="$base/datadir-full.tar.gz.enc"
-archive="$base/datadir-full.tar.gz"
+encrypted="$base/datadir-full.tar.xz.enc"
+archive="$base/datadir-full.tar.xz"
 datadir="$base/data"
 sql="/opt/loltk/db-recovery/game-routines-full.sql"
 container="loltk-mysql55-routines-full"
@@ -19,7 +19,7 @@ if [[ "$(id -u)" -ne 0 ]]; then
   echo "Run as root: curl -fsSL $repo_raw/restore-game-routines.sh | sudo bash" >&2
   exit 1
 fi
-for bin in curl sha256sum openssl tar docker mariadb sed grep wc; do
+for bin in curl sha256sum openssl tar xz docker mariadb sed grep wc; do
   command -v "$bin" >/dev/null 2>&1 || { echo "Missing dependency: $bin" >&2; exit 1; }
 done
 [[ ! -e "$base" ]] || { echo "Refusing to overwrite $base; move it aside before retrying." >&2; exit 1; }
@@ -37,7 +37,7 @@ fi
 install -d -m 0700 "$base" "$(dirname "$sql")"
 trap 'unset passphrase 2>/dev/null || true' EXIT
 echo "Downloading encrypted MySQL 5.5 routine source..."
-curl --fail --location --silent --show-error "$repo_raw/loltk-mysql55-routines-datadir.tar.gz.enc" -o "$encrypted"
+curl --fail --location --silent --show-error "$repo_raw/loltk-mysql55-routines-full-datadir.tar.xz.enc" -o "$encrypted"
 printf '%s  %s\n' "$encrypted_sha" "$encrypted" | sha256sum -c -
 read -r -s -p 'Paste the private decryption key from this chat: ' passphrase </dev/tty
 printf '\n'
@@ -50,7 +50,7 @@ fi
 unset passphrase
 chmod 0600 "$archive"
 printf '%s  %s\n' "$archive_sha" "$archive" | sha256sum -c -
-tar -xzf "$archive" -C "$base"
+tar -xJf "$archive" -C "$base"
 chmod -R go-rwx "$base"
 
 echo "Starting an isolated MySQL 5.5 converter (no network access)..."

@@ -1,6 +1,6 @@
 # Recover the game stored routines
 
-The public encrypted datadir bundle contains the source MySQL 5.5 system
+The public encrypted XZ datadir bundle contains the source MySQL 5.5 system
 routine table, InnoDB tablespace, and the four game schemas. The decryption
 key is provided in the private chat; it is not stored in this repository.
 
