@@ -10,7 +10,7 @@ if [[ "$(id -u)" -ne 0 ]]; then
   echo "Run as root: curl -fsSL https://raw.githubusercontent.com/j1dreamer/loltk/db-transfer-20261212/wine-compat/test-wine-odbc.sh | sudo bash" >&2
   exit 1
 fi
-for bin in runuser getent wine xvfb-run find iconv; do
+for bin in runuser getent wine xvfb-run find; do
   command -v "$bin" >/dev/null 2>&1 || { echo "Missing dependency: $bin" >&2; exit 1; }
 done
 getent passwd "$service_user" >/dev/null || { echo "Missing service account ttyx." >&2; exit 1; }
@@ -51,7 +51,7 @@ If Err.Number <> 0 Then
   WScript.Quit 10
 End If
 cn.ConnectionTimeout = 10
-cn.Open "DSN=hp_game_head;UID=__DB_USER__;PWD=__DB_PASSWORD__;"
+cn.Open "Provider=MSDASQL.1;DSN=hp_game_head;UID=$DB_USER;PWD=$DB_PASSWORD;"
 If Err.Number <> 0 Then
   state = "unknown"
   nativeError = 0
@@ -86,14 +86,6 @@ cn.Close
 WScript.Echo "PASS: ODBC connection, SELECT 1, and t_guild checks succeeded."
 WScript.Quit 0
 VBS
-python3 - "$probe" "$DB_USER" "$DB_PASSWORD" <<'PY'
-from pathlib import Path
-import sys
-p=Path(sys.argv[1])
-s=p.read_text()
-s=s.replace("__DB_USER__", sys.argv[2]).replace("__DB_PASSWORD__", sys.argv[3])
-p.write_text(s)
-PY
 chown "$service_user:$service_user" "$probe"
 chmod 0600 "$probe"
 
