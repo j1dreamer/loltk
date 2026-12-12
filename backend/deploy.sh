@@ -101,5 +101,8 @@ fi
 
 cd "$install_dir/backend"
 docker compose --env-file .env up -d --build
+# nginx.conf is bind-mounted, so recreate Nginx after source updates to guarantee
+# the container loads the current routing configuration.
+docker compose --env-file .env up -d --force-recreate nginx
 echo "HTTP services deployed. Local health check:"
 curl --fail --silent --show-error http://127.0.0.1:8088/healthz
