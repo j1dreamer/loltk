@@ -103,13 +103,13 @@ echo "Registering the MySQL ODBC driver and five private database DSNs in the tt
 run_as_ttyx wine regedit /S "$reg_file"
 echo "Ensuring ODBC Data Sources catalog entries are present..."
 for schema in "${schemas[@]}"; do
-  run_as_ttyx wine reg add 'HKCU\\Software\\ODBC\\ODBC.INI\\ODBC Data Sources' /v "$schema" /t REG_SZ /d "$driver_name" /f >/dev/null
-  run_as_ttyx wine reg add 'HKLM\\Software\\ODBC\\ODBC.INI\\ODBC Data Sources' /v "$schema" /t REG_SZ /d "$driver_name" /f >/dev/null
+  run_as_ttyx wine reg add 'HKCU\Software\ODBC\ODBC.INI\ODBC Data Sources' /v "$schema" /t REG_SZ /d "$driver_name" /f >/dev/null
+  run_as_ttyx wine reg add 'HKLM\Software\ODBC\ODBC.INI\ODBC Data Sources' /v "$schema" /t REG_SZ /d "$driver_name" /f >/dev/null
 done
-run_as_ttyx wine reg add 'HKLM\\Software\\ODBC\\ODBCINST.INI\\ODBC Drivers' /v "$driver_name" /t REG_SZ /d Installed /f >/dev/null
+run_as_ttyx wine reg add 'HKLM\Software\ODBC\ODBCINST.INI\ODBC Drivers' /v "$driver_name" /t REG_SZ /d Installed /f >/dev/null
 
 run_as_ttyx wine reg query 'HKCU\Software\ODBC\ODBC.INI\hp_game_head' /v DATABASE >/dev/null
-run_as_ttyx wine reg query 'HKLM\\Software\\ODBC\\ODBC.INI\\hp_game_head' /v DATABASE >/dev/null
+run_as_ttyx wine reg query 'HKLM\Software\ODBC\ODBC.INI\hp_game_head' /v DATABASE >/dev/null
 echo "ODBC driver and DSNs registered; DB credentials were not printed."
 echo "Restarting $service_name..."
 systemctl start "$service_name"
