@@ -106,10 +106,10 @@ set -e
 if [[ "$probe_status" -ne 0 ]] || ! grep -q 'PASS: all five ODBC DSNs' "$probe_output"; then
   echo "FAIL: Wine/ODBC smoke test did not report PASS (cscript exit=$probe_status)." >&2
   if [[ -s "$probe_output" ]]; then
-    sed -E 's/((UID|PWD|USER|PASSWORD|User ID)=)[^;[:space:]]+/\\1[REDACTED]/Ig' "$probe_output" | grep -v '^X connection' || true
+    sed -E 's/((UID|PWD|USER|PASSWORD|User ID)=)[^;[:space:]]+/\1[REDACTED]/Ig' "$probe_output" | grep -v '^X connection' || true
   else
     echo "No diagnostic output from cscript." >&2
   fi
   exit 1
 fi
-sed -E 's/((UID|PWD|USER|PASSWORD|User ID)=)[^;[:space:]]+/\\1[REDACTED]/Ig' "$probe_output" | grep -v '^X connection'
+sed -E 's/((UID|PWD|USER|PASSWORD|User ID)=)[^;[:space:]]+/\1[REDACTED]/Ig' "$probe_output" | grep -v '^X connection'
