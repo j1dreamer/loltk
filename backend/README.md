@@ -6,7 +6,7 @@ The historical PHP wrapper delegated account operations to an external OpenID sy
 
 ## Deploy on a VPS
 
-The VPS needs Docker Engine with the Compose v2 plugin, an already migrated compatible MySQL/MariaDB database, and a TLS proxy. On Debian/Ubuntu, install the distro packages for Docker and Compose first (package names vary by release; common names are `docker.io` and `docker-compose-v2`), then enable Docker. The installer checks that `docker compose` works before it changes files.
+The VPS needs Debian/Ubuntu or an existing Docker Engine with Compose v2, an already migrated compatible MySQL/MariaDB database, and a TLS proxy. On Debian/Ubuntu, the installer attempts to install Docker/Compose from the distro repository, falling back to Docker's official apt repository when the Compose package is unavailable. Other distributions must have Docker and Compose v2 installed first. The installer needs to run as root and requires systemd to start the Docker daemon.
 
 For a first install, download and run the installer:
 
