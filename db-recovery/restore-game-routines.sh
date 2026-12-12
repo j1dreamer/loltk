@@ -22,7 +22,6 @@ fi
 for bin in curl sha256sum openssl tar xz docker mariadb sed grep wc; do
   command -v "$bin" >/dev/null 2>&1 || { echo "Missing dependency: $bin" >&2; exit 1; }
 done
-[[ ! -e "$base" ]] || { echo "Refusing to overwrite $base; move it aside before retrying." >&2; exit 1; }
 if ! mariadb --protocol=socket -uroot -NBe 'SELECT 1' >/dev/null; then
   echo "Could not connect to MariaDB as root over the local socket." >&2
   exit 1
@@ -34,35 +33,41 @@ if [[ "$existing" != "0" ]]; then
   exit 1
 fi
 
-install -d -m 0700 "$base" "$(dirname "$sql")"
-trap 'unset passphrase 2>/dev/null || true' EXIT
-echo "Downloading encrypted MySQL 5.5 routine source..."
-curl --fail --location --silent --show-error "$repo_raw/loltk-mysql55-routines-full-datadir.tar.xz.enc" -o "$encrypted"
-printf '%s  %s\n' "$encrypted_sha" "$encrypted" | sha256sum -c -
-read -r -s -p 'Paste the private decryption key from this chat: ' passphrase </dev/tty
-printf '\n'
-if ! printf '%s\n' "$passphrase" | openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 \
-    -pass stdin -in "$encrypted" -out "$archive"; then
-  unset passphrase
-  echo "Could not decrypt the source. No database changes were made." >&2
-  exit 1
+install -d -m 0700 "$(dirname "$sql")"
+if [[ -e "$base" && ! -f "$archive" ]]; then
+  saved="$base.incomplete.$(date +%Y%m%d%H%M%S)"
+  echo "Preserving incomplete recovery files at $saved"
+  mv "$base" "$saved"
 fi
-unset passphrase
-chmod 0600 "$archive"
+install -d -m 0700 "$base"
+if [[ ! -f "$archive" ]]; then
+  trap 'unset passphrase 2>/dev/null || true' EXIT
+  echo "Downloading encrypted MySQL 5.5 routine source..."
+  curl --fail --location --silent --show-error "$repo_raw/loltk-mysql55-routines-full-datadir.tar.xz.enc" -o "$encrypted"
+  printf '%s  %s\n' "$encrypted_sha" "$encrypted" | sha256sum -c -
+  read -r -s -p 'Paste the private decryption key from this chat: ' passphrase </dev/tty
+  printf '\n'
+  if ! printf '%s\n' "$passphrase" | openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 \
+      -pass stdin -in "$encrypted" -out "$archive"; then
+    unset passphrase
+    echo "Could not decrypt the source. No database changes were made." >&2
+    exit 1
+  fi
+  unset passphrase
+  chmod 0600 "$archive"
+fi
 printf '%s  %s\n' "$archive_sha" "$archive" | sha256sum -c -
+tar -tJf "$archive" >/dev/null
+echo "Preparing the verified full MySQL source..."
+for old_container in loltk-mysql55-routines "$container"; do
+  if docker container inspect "$old_container" >/dev/null 2>&1; then
+    docker rm -f "$old_container" >/dev/null
+  fi
+done
 tar -xJf "$archive" -C "$base"
 chmod -R go-rwx "$base"
 
 echo "Starting an isolated MySQL 5.5 converter (no network access)..."
-# Remove the failed converter from the previous reduced bundle, if it is still
-# present. Its network is disabled and its datadir is a separate recovery copy.
-if docker container inspect loltk-mysql55-routines >/dev/null 2>&1; then
-  docker rm -f loltk-mysql55-routines >/dev/null
-fi
-if docker container inspect "$container" >/dev/null 2>&1; then
-  echo "Container $container already exists; inspect it before retrying." >&2
-  exit 1
-fi
 docker pull "$image"
 docker run -d --name "$container" --network none \
   -v "$datadir:/var/lib/mysql" "$image" --skip-grant-tables --skip-networking >/dev/null

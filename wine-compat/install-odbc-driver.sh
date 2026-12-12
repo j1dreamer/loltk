@@ -42,10 +42,10 @@ if ! command -v winetricks >/dev/null 2>&1; then
 fi
 echo "Installing the Visual C++ 2010 x86 runtime into the ttyx Wine prefix..."
 runuser -u "$service_user" -- env WINEPREFIX="$wine_prefix" WINEDEBUG=-all \
-  xvfb-run -a winetricks -q vcrun2010
+  HOME=/var/lib/ttyx-wine xvfb-run -a winetricks -q vcrun2010
 echo "Installing the 32-bit ODBC driver into the ttyx Wine prefix..."
 runuser -u "$service_user" -- env WINEPREFIX="$wine_prefix" WINEDEBUG=-all \
-  xvfb-run -a wine msiexec /i "$tmp/odbc.msi" /qn /norestart
+  HOME=/var/lib/ttyx-wine xvfb-run -a wine msiexec /i "$tmp/odbc.msi" /qn /norestart
 
 driver_file="$(find "$wine_prefix/drive_c" -type f -iname 'myodbc5.dll' -print -quit 2>/dev/null || true)"
 if [[ -z "$driver_file" ]]; then
