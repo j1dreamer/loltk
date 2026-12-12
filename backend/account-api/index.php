@@ -105,10 +105,39 @@ function createAccount(PDO $db, string $username, string $password): bool
 
 function issueSession(PDO $db, string $username, string $center): string
 {
+    $center = strtolower($center);
     $token = rtrim(strtr(base64_encode(random_bytes(32)), '+/', '-_'), '=');
     $stmt = $db->prepare('INSERT INTO auth_sessions(token_hash, username, center_type, expires_at) VALUES(?, ?, ?, ?)');
     $stmt->execute([hash('sha256', $token), $username, $center, time() + 600]);
     return $token;
+}
+
+function handleLoginQuery(PDO $db): never
+{
+    $userId = normalizeUser((string)($_GET['userId'] ?? ''));
+    $sid = (string)($_GET['sid'] ?? '');
+    $center = strtolower((string)($_GET['centerType'] ?? ''));
+    if ($userId === null || $sid === '' || strlen($sid) > 256 || !validCenter($center)) {
+        errorReply(1);
+    }
+
+    rateLimit($db, 'login_query');
+    $stmt = $db->prepare('SELECT username FROM auth_sessions
+        WHERE token_hash = ? AND username = ? AND center_type = ? AND expires_at >= ?');
+    $stmt->execute([hash('sha256', $sid), $userId, $center, time()]);
+    $sessionUser = $stmt->fetchColumn();
+    if (!is_string($sessionUser) || !hash_equals($sessionUser, $userId)) {
+        errorReply(2);
+    }
+
+    $stmt = $db->prepare('SELECT 1 FROM auth_accounts WHERE username = ? AND disabled = 0');
+    $stmt->execute([$userId]);
+    if (!$stmt->fetchColumn()) {
+        errorReply(2);
+    }
+
+    [$gameAccount, $gamePassword] = syncGameAccount($userId, '');
+    reply("error=0;{$gameAccount};{$gamePassword};\\n");
 }
 
 function syncGameAccount(string $username, string $pushId): array
@@ -139,8 +168,13 @@ try {
     if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET') {
         errorReply(1, 405);
     }
+    $requestPath = parse_url((string)($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
+    if ($requestPath === '/login_query.php') {
+        handleLoginQuery(openAuthDb());
+    }
+
     $type = (string)($_GET['type'] ?? '');
-    $center = (string)($_GET['centerType'] ?? '');
+    $center = strtolower((string)($_GET['centerType'] ?? ''));
     if ($type === '' || !validCenter($center)) {
         errorReply(1, 400);
     }
