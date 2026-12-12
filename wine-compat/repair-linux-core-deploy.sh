@@ -8,11 +8,39 @@ if [[ "$(id -u)" -ne 0 ]]; then
   echo "Run as root: sudo bash /opt/loltk/wine-compat/repair-linux-core-deploy.sh" >&2
   exit 1
 fi
-for bin in systemctl mariadb ss find stat date sleep grep sed tail head cut sort cat curl; do
+for bin in systemctl mariadb ss find stat date sleep grep sed tail head cut sort cat curl journalctl; do
   command -v "$bin" >/dev/null 2>&1 || { echo "Missing dependency: $bin" >&2; exit 1; }
 done
 [[ -f "/etc/systemd/system/$service" ]] || { echo "Missing systemd unit for $service." >&2; exit 1; }
 [[ -f /opt/loltk/Server/coreconfig.xml ]] || { echo "Missing /opt/loltk/Server/coreconfig.xml." >&2; exit 1; }
+
+if [[ "${1:-}" == "--check" ]]; then
+  echo "Read-only core status (no configuration or database changes):"
+  systemctl show "$service" -p ActiveState -p SubState -p ExecMainStatus -p NRestarts
+  listeners="$(ss -ltnp)"
+  printf '%s\n' "$listeners" | grep -E ':(8902|8400|8405|8407)\b' || true
+  errors_found=0
+  for component in servermanager servermail servergateway serverbattle serverlog; do
+    log_dir="/opt/loltk/Server/$component/log"
+    latest="$(find "$log_dir" -maxdepth 1 -type f -name '*.log' -printf '%T@ %p\n' 2>/dev/null | sort -nr | head -n1 | cut -d' ' -f2- || true)"
+    if [[ -n "$latest" ]]; then
+      errors="$(grep -Ei '(<Error>|\[Error\]|wine:.*(err:|unimplemented)|exited during startup|failed)' "$latest" | tail -n 12 || true)"
+      if [[ -n "$errors" ]]; then
+        echo "=== $component errors ==="
+        printf '%s\n' "$errors" | sed -E 's/(password\()[^)]*/\1[REDACTED]/Ig; s/((PWD|PASSWORD)=)[^;[:space:]]+/\1[REDACTED]/Ig'
+        errors_found=1
+      fi
+    fi
+  done
+  if ! printf '%s\n' "$listeners" | grep -Eq '(^|[[:space:]])[^[:space:]]*:8902[[:space:]]'; then
+    echo "Gateway 8902 is not currently listening." >&2
+    exit 1
+  fi
+  if [[ "$errors_found" -ne 0 ]]; then exit 1; fi
+  echo "PASS: gateway is listening and no recent component error lines were found."
+  exit 0
+fi
+
 download_dir="$(mktemp -d /tmp/loltk-core-repair.XXXXXX)"
 chmod 0700 "$download_dir"
 trap 'rm -rf "$download_dir"' EXIT
