@@ -28,6 +28,24 @@ import xml.etree.ElementTree as ET
 import zlib
 
 base, server_path, manifest_path = sys.argv[1:]
+
+def check_head(url):
+    request = urllib.request.Request(
+        url,
+        method="HEAD",
+        headers={"User-Agent": "TTYX-bootstrap-check/1"},
+    )
+    with urllib.request.urlopen(request, timeout=20) as response:
+        assert response.status == 200, f"HEAD {url}: HTTP {response.status}"
+        length = response.headers.get("Content-Length")
+        assert length is not None and int(length) > 0, f"HEAD {url}: missing/invalid Content-Length"
+        body = response.read()
+        assert body == b"", f"HEAD {url}: response unexpectedly has a body ({len(body)} bytes)"
+        print(f"PASS HEAD 200: {url} (Content-Length {length}; empty body)")
+
+for path in ("/server_apk.xml", "/patch/notice.txt", "/patch/patch.xml"):
+    check_head(base + path)
+
 server = ET.parse(server_path).getroot()
 rows = server.findall("r")
 assert len(rows) == 1, f"expected one game server, found {len(rows)}"
@@ -47,6 +65,7 @@ for version in versions:
     path = patch.get("url", "")
     assert path.startswith("/patch/patch.xml?file=cn."), f"unexpected patch path: {path}"
     url = base + path
+    check_head(url)
     req = urllib.request.Request(url, headers={"User-Agent": "TTYX-bootstrap-check/1"})
     with urllib.request.urlopen(req, timeout=20) as response:
         data = response.read()

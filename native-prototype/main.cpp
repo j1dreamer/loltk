@@ -59,7 +59,8 @@ std::string xml_escape(const std::string& v) {
   return o;
 }
 
-void respond(int fd, int status, const std::string& content_type, const std::string& body) {
+void respond(int fd, int status, const std::string& content_type, const std::string& body,
+             bool head_only = false) {
   const char* reason = status == 200 ? "OK" : status == 400 ? "Bad Request" :
                        status == 404 ? "Not Found" : status == 405 ? "Method Not Allowed" :
                        status == 500 ? "Internal Server Error" : "Not Implemented";
@@ -70,7 +71,7 @@ void respond(int fd, int status, const std::string& content_type, const std::str
     << "Cache-Control: no-store\r\nConnection: close\r\n\r\n";
   const auto header = h.str();
   (void)send(fd, header.data(), header.size(), MSG_NOSIGNAL);
-  (void)send(fd, body.data(), body.size(), MSG_NOSIGNAL);
+  if (!head_only) (void)send(fd, body.data(), body.size(), MSG_NOSIGNAL);
 }
 }
 
@@ -131,12 +132,21 @@ int main() {
     if (n <= 0) { close(client); continue; }
     std::istringstream req(std::string(buffer, static_cast<size_t>(n)));
     std::string method, target, version; req >> method >> target >> version;
-    if (method != "GET") { respond(client, 405, "text/plain; charset=utf-8", "method not allowed\n"); close(client); continue; }
+    const bool head_only = method == "HEAD";
+    if (method != "GET" && !head_only) {
+      respond(client, 405, "text/plain; charset=utf-8", "method not allowed\n");
+      close(client);
+      continue;
+    }
+    const auto reply = [client, head_only](int status, const std::string& content_type,
+                                           const std::string& body) {
+      respond(client, status, content_type, body, head_only);
+    };
     const auto qpos = target.find('?');
     const std::string path = target.substr(0, qpos);
     const std::string query = qpos == std::string::npos ? "" : target.substr(qpos + 1);
     if (path == "/healthz") {
-      respond(client, 200, "text/plain; charset=utf-8", "ok\n");
+      reply(200, "text/plain; charset=utf-8", "ok\n");
     } else if (path == "/serverlist.xml" || path == "/server_list" || path == "/server_apk.xml" ||
                path == "/game_api/server_list" || path == "/patch/serverlist.xml") {
       std::ostringstream xml;
@@ -147,36 +157,36 @@ int main() {
               << " ucloginproxy=\"" << xml_escape(public_base)
           << "/login_query.php?sid=%s&amp;userId=%s&amp;centerType=%s\""
               << " patchproxy=\"" << xml_escape(game_http_base) << "/patch/patch.xml\"/>\n</root>\n";
-      respond(client, 200, "application/xml; charset=utf-8", xml.str());
+      reply(200, "application/xml; charset=utf-8", xml.str());
     } else if (path == "/patch/notice.txt" || path == "/game/notice.txt") {
       const auto body = read_file(static_dir + "/notice.txt");
-      if (body.empty()) respond(client, 500, "text/plain; charset=utf-8", "notice file unavailable\n");
-      else respond(client, 200, "text/plain; charset=utf-8", body);
+      if (body.empty()) reply(500, "text/plain; charset=utf-8", "notice file unavailable\n");
+      else reply(200, "text/plain; charset=utf-8", body);
     } else if (path == "/patch/patch.xml") {
       const auto file = query_value(query, "file");
       if (file == "cn.2.4.51.rvp" || file == "cn.2.4.52.rvp") {
         // Serve only the two verified update files needed to reach build 2.4.52.
         const auto body = read_file(static_dir + "/ttyx/cmge/file/" + file);
-        if (body.empty()) respond(client, 404, "text/plain; charset=utf-8", "patch file not found\n");
-        else respond(client, 200, "application/octet-stream", body);
+        if (body.empty()) reply(404, "text/plain; charset=utf-8", "patch file not found\n");
+        else reply(200, "application/octet-stream", body);
       } else if (!file.empty()) {
-        respond(client, 404, "text/plain; charset=utf-8", "patch file not found\n");
+        reply(404, "text/plain; charset=utf-8", "patch file not found\n");
       } else {
         const auto body = read_file(static_dir + "/patch.xml");
-        if (body.empty()) respond(client, 500, "application/xml; charset=utf-8", "patch manifest unavailable\n");
-        else respond(client, 200, "application/xml; charset=utf-8", body);
+        if (body.empty()) reply(500, "application/xml; charset=utf-8", "patch manifest unavailable\n");
+        else reply(200, "application/xml; charset=utf-8", body);
       }
     } else if (path == "/account_server.php" || path == "/loginproxy/auth.php" ||
                path == "/login_query.php") {
       const auto type = query_value(query, "type");
       const auto center = query_value(query, "centerType");
       if (path == "/account_server.php" && (type.empty() || center.empty()))
-        respond(client, 400, "text/plain; charset=utf-8", "error=1;\n");
+        reply(400, "text/plain; charset=utf-8", "error=1;\n");
       else
-        respond(client, 501, "text/plain; charset=utf-8",
-                "error=2;return_msg=authentication and game gateway are not implemented;\n");
+        reply(501, "text/plain; charset=utf-8",
+              "error=2;return_msg=authentication and game gateway are not implemented;\n");
     } else {
-      respond(client, 404, "text/plain; charset=utf-8", "not found\n");
+      reply(404, "text/plain; charset=utf-8", "not found\n");
     }
     close(client);
   }
