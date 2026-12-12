@@ -81,6 +81,31 @@ sudo journalctl -u ttyx-wine-core.service -f
 
 The runner starts log, manager, mail, gateway and battle in the original launcher order. If a process exits, systemd stops the group and restarts it. Check the per-component logs under `/var/log/ttyx-wine/`.
 
+## Repair the Linux table-name mismatch
+
+The recovered Windows database uses lowercase table files, while the Windows game
+core issues uppercase names such as `T_PLAYER` and `T_MAIL_WEB`. MariaDB on
+Linux treats those names as different tables, which produces error 1146 even
+when the lowercase source table exists.
+
+After importing the four game schemas and routines, installing the core, and
+installing the Wine ODBC driver, run this single repair pass:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/j1dreamer/loltk/db-transfer-20261212/wine-compat/repair-linux-core-deploy.sh | sudo bash
+```
+
+It checks the account table and key login/player procedures before stopping
+the service. It then adds mergeable uppercase views for lowercase source tables
+without changing their data, rotates the game DB password, updates the private
+core configuration and Wine ODBC DSNs, and starts the service. It refuses
+case-colliding uppercase base tables or views that point somewhere else.
+
+This verifies the database-name compatibility and service startup. A listening
+gateway alone does not prove that the mobile client can authenticate and enter
+a game session. Keep diagnostic output private and redact any database
+connection details before sharing logs.
+
 ## Before connecting a client
 
 - Confirm the gateway starts and listens on the port configured in `coreconfig.xml`.
