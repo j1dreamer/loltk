@@ -64,7 +64,7 @@ fi
 
 echo "Exporting the four bundled game schemas..."
 docker exec "$container" mysqldump -uroot --single-transaction \
-  --routines --triggers --events --databases \
+  --routines --triggers --databases \
   hp_account_head hp_game_head hp_log_head hp_gm_head \
   | gzip -1 > "$output"
 gzip -t "$output"
