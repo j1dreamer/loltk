@@ -129,7 +129,7 @@ int main() {
     const std::string query = qpos == std::string::npos ? "" : target.substr(qpos + 1);
     if (path == "/healthz") {
       respond(client, 200, "text/plain; charset=utf-8", "ok\n");
-    } else if (path == "/serverlist.xml" || path == "/server_list") {
+    } else if (path == "/serverlist.xml" || path == "/server_list" || path == "/server_apk.xml" || path == "/game_api/server_list" || path == "/patch/serverlist.xml") {
       std::ostringstream xml;
       xml << "<?xml version=\"1.0\" encoding=\"utf-8\" ?>\n<root>\n"
           << "  <r id=\"1\" area=\"1区\" name=\"天天英雄\" url=\"" << xml_escape(host)
