@@ -169,6 +169,23 @@ try {
         errorReply(1, 405);
     }
     $requestPath = parse_url((string)($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
+    if ($requestPath === '/auth.php' || $requestPath === '/game_api/auth.php') {
+        // The bundled iOS login UI uses the older action/user/pass query form.
+        // Normalize it into the account API's type/user/pwd form before dispatch.
+        if (!isset($_GET['type']) && isset($_GET['action'])) {
+            $action = strtolower((string)$_GET['action']);
+            $_GET['type'] = match ($action) {
+                'register', 'reg' => 'regist',
+                default => $action,
+            };
+        }
+        if (!isset($_GET['pwd']) && isset($_GET['pass'])) {
+            $_GET['pwd'] = (string)$_GET['pass'];
+        }
+        if (!isset($_GET['centerType'])) {
+            $_GET['centerType'] = 'dev';
+        }
+    }
     if ($requestPath === '/login_query.php' || $requestPath === '/game_api/login_query.php') {
         handleLoginQuery(openAuthDb());
     }
