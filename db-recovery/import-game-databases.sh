@@ -53,11 +53,12 @@ if [[ -f /opt/loltk/backend/.env ]] && docker compose version >/dev/null 2>&1; t
   echo "Checking whether the account API's configured DB user can read its account table..."
   if ! (cd /opt/loltk/backend && docker compose --env-file .env exec -T account_api php -r '
 $h=getenv("GAME_DB_HOST"); $p=getenv("GAME_DB_PORT") ?: "3306"; $n=getenv("GAME_DB_NAME") ?: "hp_account_head";
+$u=getenv("GAME_DB_USER") ?: ""; echo "API DB endpoint: host=$h port=$p db=$n user=$u\\n";
 try { $db=new PDO("mysql:host=$h;port=$p;dbname=$n",getenv("GAME_DB_USER"),getenv("GAME_DB_PASSWORD"),[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]); $db->query("SELECT 1 FROM t_mall_account LIMIT 1"); echo "DB connection and t_mall_account query: OK\n"; }
 catch(Throwable $e) { fwrite(STDERR,"DB connection/table check failed: ".get_class($e)."\n"); exit(1); }
 ' ); then
     echo "The dump is imported, but the account API database user cannot read t_mall_account." >&2
-    echo "Check GAME_DB_HOST/PORT/NAME/USER and MariaDB grants in backend/.env." >&2
+    echo "Use SQLSTATE and DRIVER_CODE above to distinguish network, credentials, grants, or a missing table. Never paste GAME_DB_PASSWORD." >&2
     exit 1
   fi
 else
