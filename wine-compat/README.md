@@ -37,6 +37,17 @@ script verifies its SHA-256, installs it into the `ttyx` Wine prefix, and checks
 that the driver DLL is present. The example `.reg` file contains old root
 credentials and should not be imported as-is.
 
+After the game schemas and stored routines are present, configure a scoped
+database user and update the Linux host's DB address in the core config:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/j1dreamer/loltk/db-transfer-20261212/wine-compat/configure-core-db.sh | sudo bash
+```
+
+This creates an empty `hp_mall_head` placeholder because the supplied source
+has no mall schema; shop features may need their original tables. It keeps the
+MariaDB listener on the private Docker bridge address `172.17.0.1`.
+
 Review `/etc/ttyx/wine-core.env`, then start the service:
 
 ```sh
