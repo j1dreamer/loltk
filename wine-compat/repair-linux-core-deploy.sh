@@ -2,20 +2,26 @@
 set -Eeuo pipefail
 
 repo_root=/opt/loltk
-compat_dir="$repo_root/wine-compat"
 service=ttyx-wine-core.service
 
 if [[ "$(id -u)" -ne 0 ]]; then
   echo "Run as root: sudo bash /opt/loltk/wine-compat/repair-linux-core-deploy.sh" >&2
   exit 1
 fi
-for bin in systemctl mariadb ss find stat date sleep grep sed tail head cut sort cat; do
+for bin in systemctl mariadb ss find stat date sleep grep sed tail head cut sort cat curl; do
   command -v "$bin" >/dev/null 2>&1 || { echo "Missing dependency: $bin" >&2; exit 1; }
 done
 [[ -f "/etc/systemd/system/$service" ]] || { echo "Missing systemd unit for $service." >&2; exit 1; }
 [[ -f /opt/loltk/Server/coreconfig.xml ]] || { echo "Missing /opt/loltk/Server/coreconfig.xml." >&2; exit 1; }
+download_dir="$(mktemp -d /tmp/loltk-core-repair.XXXXXX)"
+chmod 0700 "$download_dir"
+trap 'rm -rf "$download_dir"' EXIT
+raw_base=https://raw.githubusercontent.com/j1dreamer/loltk/db-transfer-20261212/wine-compat
 for script in configure-core-db.sh fix-linux-table-case.sh configure-wine-odbc-dsns-v3.sh; do
-  [[ -f "$compat_dir/$script" ]] || { echo "Missing $compat_dir/$script; update /opt/loltk first." >&2; exit 1; }
+  curl -fsSL "$raw_base/$script" -o "$download_dir/$script" || {
+    echo "Could not download the current $script from the repository; no service was stopped." >&2
+    exit 1
+  }
 done
 
 # Fail before stopping the running service if the required schemas/routines
@@ -53,11 +59,11 @@ done
 
 systemctl stop "$service"
 echo "Core stopped. Creating and validating uppercase views for the recovered lowercase tables..."
-bash "$compat_dir/fix-linux-table-case.sh"
+bash "$download_dir/fix-linux-table-case.sh"
 echo "Rotating the exposed DB credential and updating core settings..."
-bash "$compat_dir/configure-core-db.sh"
+bash "$download_dir/configure-core-db.sh"
 echo "Re-registering Wine ODBC with the rotated credential and starting the core..."
-bash "$compat_dir/configure-wine-odbc-dsns-v3.sh"
+bash "$download_dir/configure-wine-odbc-dsns-v3.sh"
 
 if ! systemctl is-active --quiet "$service"; then
   echo "$service did not remain active after the restart." >&2
