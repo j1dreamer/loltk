@@ -169,7 +169,10 @@ try {
         errorReply(1, 405);
     }
     $requestPath = parse_url((string)($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
-    if ($requestPath === '/login_query.php') {
+    // Some FastCGI configurations expose the front controller path in REQUEST_URI.
+    // The legacy server-selection request is distinguishable by its userId/sid fields.
+    if ($requestPath === '/login_query.php'
+        || (isset($_GET['userId'], $_GET['sid']) && !isset($_GET['type']))) {
         handleLoginQuery(openAuthDb());
     }
 
