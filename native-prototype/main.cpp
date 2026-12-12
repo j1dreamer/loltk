@@ -129,7 +129,8 @@ int main() {
     const std::string query = qpos == std::string::npos ? "" : target.substr(qpos + 1);
     if (path == "/healthz") {
       respond(client, 200, "text/plain; charset=utf-8", "ok\n");
-    } else if (path == "/serverlist.xml" || path == "/server_list" || path == "/server_apk.xml" || path == "/game_api/server_list" || path == "/patch/serverlist.xml") {
+    } else if (path == "/serverlist.xml" || path == "/server_list" || path == "/server_apk.xml" ||
+               path == "/game_api/server_list" || path == "/patch/serverlist.xml") {
       std::ostringstream xml;
       xml << "<?xml version=\"1.0\" encoding=\"utf-8\" ?>\n<root>\n"
           << "  <r id=\"1\" area=\"1区\" name=\"天天英雄\" url=\"" << xml_escape(host)
@@ -144,9 +145,19 @@ int main() {
       if (body.empty()) respond(client, 500, "text/plain; charset=utf-8", "notice file unavailable\n");
       else respond(client, 200, "text/plain; charset=utf-8", body);
     } else if (path == "/patch/patch.xml") {
-      const auto body = read_file(static_dir + "/patch.xml");
-      if (body.empty()) respond(client, 500, "application/xml; charset=utf-8", "patch manifest unavailable\n");
-      else respond(client, 200, "application/xml; charset=utf-8", body);
+      const auto file = query_value(query, "file");
+      if (file == "cn.2.4.51.rvp" || file == "cn.2.4.52.rvp") {
+        // Serve only the two verified update files needed to reach build 2.4.52.
+        const auto body = read_file(static_dir + "/ttyx/cmge/file/" + file);
+        if (body.empty()) respond(client, 404, "text/plain; charset=utf-8", "patch file not found\n");
+        else respond(client, 200, "application/octet-stream", body);
+      } else if (!file.empty()) {
+        respond(client, 404, "text/plain; charset=utf-8", "patch file not found\n");
+      } else {
+        const auto body = read_file(static_dir + "/patch.xml");
+        if (body.empty()) respond(client, 500, "application/xml; charset=utf-8", "patch manifest unavailable\n");
+        else respond(client, 200, "application/xml; charset=utf-8", body);
+      }
     } else if (path == "/account_server.php" || path == "/loginproxy/auth.php" ||
                path == "/login_query.php") {
       const auto type = query_value(query, "type");

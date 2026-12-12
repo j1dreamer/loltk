@@ -1,3 +1,9 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
+  <version value="2.4.51" reboot="false" totalsize="549899">
+    <patchfile url="/patch/patch.xml?file=cn.2.4.51.rvp" size="549899" crc="5BE0131B"/>
+  </version>
+  <version value="2.4.52" reboot="false" totalsize="5043">
+    <patchfile url="/patch/patch.xml?file=cn.2.4.52.rvp" size="5043" crc="75C8B9F3"/>
+  </version>
 </root>
