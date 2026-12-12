@@ -18,10 +18,10 @@ The installer places the sanitized project in `/opt/loltk`. On first run it crea
 
 ```sh
 sudoedit /opt/loltk/backend/.env
-sudo bash /opt/loltk/deploy.sh
+sudo bash /opt/loltk/backend/deploy.sh
 ```
 
-For updates, run `sudo bash /opt/loltk/deploy.sh`; it downloads the current public `main` branch while preserving `.env`, then rebuilds the containers. Inspect the script before running it as root.
+For updates, run `sudo bash /opt/loltk/backend/deploy.sh`; it downloads the current public `main` branch while preserving `.env`, then rebuilds the containers. Inspect the script before running it as root.
 
 ## Manual compose run
 
