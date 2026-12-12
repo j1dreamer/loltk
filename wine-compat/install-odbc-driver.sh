@@ -41,7 +41,7 @@ if [[ "$ttyx_home" != "/var/lib/ttyx-wine" ]]; then
   usermod --home /var/lib/ttyx-wine "$service_user"
 fi
 run_as_ttyx() {
-  runuser --login --user "$service_user" -- /bin/bash -c '
+  runuser --login "$service_user" -- /bin/bash -c '
     export HOME="$1"
     export WINEPREFIX="$2" WINEDEBUG=-all
     shift 2
