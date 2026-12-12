@@ -20,7 +20,7 @@ done
 docker compose version >/dev/null 2>&1 || { echo "Docker Compose v2 is required." >&2; exit 1; }
 [[ ! -e "$kit" ]] || { echo "Refusing to overwrite $kit; move it aside before retrying." >&2; exit 1; }
 
-install -d -m 0700 "$work" "$kit"
+install -d -m 0700 "$work" "$work/gnupg" "$kit"
 trap 'unset passphrase 2>/dev/null || true' EXIT
 echo "Downloading encrypted recovery bundle..."
 curl --fail --location --silent --show-error "$repo_raw/loltk-db-recovery-kit.tar.gz.gpg" -o "$encrypted"
@@ -28,7 +28,7 @@ printf '%s  %s\n' "$encrypted_sha" "$encrypted" | sha256sum -c -
 
 read -r -s -p 'Paste the private decryption key from this chat: ' passphrase </dev/tty
 printf '\n'
-if ! printf '%s' "$passphrase" | gpg --batch --yes --pinentry-mode loopback \
+if ! printf '%s' "$passphrase" | gpg --homedir "$work/gnupg" --batch --yes --pinentry-mode loopback \
     --passphrase-fd 0 --output "$plain" --decrypt "$encrypted"; then
   unset passphrase
   echo "Could not decrypt the bundle. No database changes were made." >&2
