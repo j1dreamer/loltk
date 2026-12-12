@@ -4,9 +4,15 @@ This archive contains the Windows game server binaries supplied for the user's L
 
 The archive's six `coreconfig.xml` files have connection-string, username, and password values replaced with `REPLACE_ME`. Configure a private copy before starting the service. The archive does not include the MySQL data directory or a complete SQL dump.
 
-## Reconstruct
+## Install on the VPS
 
-From the repository root:
+The installer downloads all parts, verifies the SHA-256 checksum, and extracts to `/opt/loltk/Server`. It refuses to overwrite an existing core directory:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/j1dreamer/loltk/main/server-core/install-core.sh | sudo bash
+```
+
+Or reconstruct manually from a repository clone:
 
 ```sh
 cat server-core/Server-core-public.tar.gz.part-* > /tmp/Server-core-public.tar.gz
