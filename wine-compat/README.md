@@ -1,42 +1,55 @@
-# Optional Linux run path for the supplied Windows core
+# Run the Windows core on a Linux VPS
 
-This is a **Wine compatibility runner**, not a native port. It starts the five supplied PE32 server programs in the same order as the Windows launcher: log, manager, mail, gateway, battle. The original extracted package remains outside Git.
+This runs the supplied Windows PE32 programs under Wine. It is a compatibility runner, not a native Linux port. The server binaries, database files and ODBC installer stay private and are not in GitHub.
 
-## Dependencies still required on the VPS
+## Before installing the service
 
-- 32-bit Wine and `wineserver`
-- `xvfb-run` for the core's Windows GUI imports on a headless Linux host
-- Microsoft Visual C++ 2010 x86 runtime (`MSVCR100.dll`/`MSVCP100.dll`)
-- the supplied 32-bit MySQL Connector/ODBC 5.1 MSI installed into the Wine prefix
-- a compatible MySQL/MariaDB server with all required databases and tables
+Use a Debian or Ubuntu VPS with 32-bit Wine, `wineserver`, `xvfb-run`, `winetricks`, unixODBC and systemd installed. On Debian/Ubuntu, package names commonly include `wine`, `wine32:i386`, `winetricks`, `xvfb` and `unixodbc`; enable the i386 architecture before installing the 32-bit packages. The exact packages vary by distro release. The original package supplies the VC++ 2010 x86 runtime and MySQL Connector/ODBC 5.1 installer. A compatible MySQL/MariaDB instance with the game schemas is also required.
 
-On a Debian/Ubuntu VPS, install Wine with 32-bit support, Xvfb, `winetricks`, MariaDB and unixODBC from the distribution's trusted package repositories. Create a dedicated Wine prefix, install the x86 VC++ 2010 runtime with `winetricks vcrun2010`, and install the supplied Connector/ODBC MSI into that same prefix with Wine's `msiexec`. The exact Wine/ODBC setup must be validated on the target distro before opening the gateway port.
+The archive has a MySQL 5.5-era data directory with MyISAM files, but no MySQL server binary or complete SQL dump. Do not copy this directory over a modern MariaDB data directory. Migrate a backup using a compatible old MySQL instance, export SQL, import it into the target database, then verify the schemas and tables before starting the game.
 
-The Cloud VM cannot install system packages: `dpkg --add-architecture i386` fails with a permission error. Wine, the ODBC driver and a live game-core startup could not be verified in this environment.
+## Copy and configure the private core
 
-## Prepare a private working copy
+1. Copy the extracted `Server/` folder from your archive to `/opt/loltk/Server`. Keep it out of the public Git repository.
+2. Edit `/opt/loltk/Server/coreconfig.xml`. Replace the weak example database credentials, make internal service addresses consistent with the VPS, and keep only the configured gateway port reachable by clients. The sample gateway port is `8902`; confirm the value in your edited config.
+3. Configure the ODBC connection settings for the migrated database. The archive's ODBC registration file points at localhost with the old sample credentials; edit a private copy before importing it into Wine.
 
-Do not run the original archive in place. Create a private writable copy of its `Server/` directory on the VPS, for example at `/opt/ttyx/Server`, then set `CORE_ROOT` in `/etc/ttyx/wine-core.env`. Install the provided ODBC MSI into the dedicated Wine prefix and configure its ODBC driver/DSN to match the game database names.
+The runner synchronizes `coreconfig.xml` into each component directory at startup. It does not rewrite addresses, DB names or credentials.
 
-Before startup, edit the private `Server/coreconfig.xml` and ODBC settings for the VPS. The supplied defaults contain weak database credentials and VirtualBox-only internal addresses (`10.0.2.2`). Use a dedicated database user, set internal service addresses to loopback, and expose only the client gateway port. This runner copies `coreconfig.xml` into each component directory but does not rewrite credentials or network addresses.
+## Install Wine components and systemd unit
 
-The archived `mysql/data` is a MySQL 5.5-era data directory containing player/account records. Do not copy it over a new MariaDB data directory or publish it. Migrate it on a backup copy with a compatible MySQL/MariaDB upgrade path, then verify that all expected databases and tables exist. The archive does not include a MySQL server executable or a complete SQL dump.
-
-## Run
-
-Install the example unit as `/etc/systemd/system/ttyx-wine-core.service`, create `/etc/ttyx/wine-core.env` from `core.env.example`, and make the private server copy, Wine prefix and log directory writable by the `ttyx` service account. Then:
+After the core directory exists and the Wine packages are installed, run:
 
 ```sh
-sudo systemctl daemon-reload
+sudo bash /opt/loltk/wine-compat/install-linux.sh
+```
+
+This creates a restricted `ttyx` service account, installs `/etc/ttyx/wine-core.env` and the systemd unit, and gives the service account ownership of `/opt/loltk/Server`. It checks that the five expected executables and component folders exist before changing ownership.
+
+Install VC++ 2010 and the supplied ODBC MSI into the service account's Wine prefix. Substitute the actual MSI path from your private extracted files:
+
+```sh
+sudo install -d -o ttyx -g ttyx /var/lib/ttyx-wine/prefix
+sudo -u ttyx env WINEPREFIX=/var/lib/ttyx-wine/prefix winetricks -q vcrun2010
+sudo -u ttyx env WINEPREFIX=/var/lib/ttyx-wine/prefix wine msiexec /i /path/to/private/mysql-odbc-5.1.msi
+sudo -u ttyx env WINEPREFIX=/var/lib/ttyx-wine/prefix wine regedit /S /path/to/edited/private/odbc.reg
+```
+
+Review `/etc/ttyx/wine-core.env`, then start the service:
+
+```sh
 sudo systemctl enable --now ttyx-wine-core.service
 sudo journalctl -u ttyx-wine-core.service -f
 ```
 
-The runner starts `hp_serverlog.exe`, `hp_servermanager.exe`, `hp_servermail.exe`, `hp_servergateway.exe`, and `hp_serverbattle.exe`; if any process exits, systemd restarts the group. It does not start the database, PHP web/GM panel, login proxy, or the C++ HTTP bootstrap service.
+The runner starts log, manager, mail, gateway and battle in the original launcher order. If a process exits, systemd stops the group and restarts it. Check the per-component logs under `/var/log/ttyx-wine/`.
 
-## Remaining compatibility blockers
+## Before connecting a client
 
-- The archive contains only Windows core binaries, not the source needed for a native Linux port.
-- The legacy web/account code is PHP 5 and delegates sign-in to a removed external OpenID service; it cannot be treated as a working local login implementation.
-- The supplied iOS executable has a hardcoded legacy auth URL and requires a legitimate rebuild/re-sign path to point at a replacement endpoint.
-- No end-to-end launch or client login has been verified. Do not expose the GM panel or MySQL to the public internet.
+- Confirm the gateway starts and listens on the port configured in `coreconfig.xml`.
+- Configure host firewall rules for the gateway port only. Keep MySQL and GM/admin services private.
+- Set the same public address and gateway port in the HTTP server-list configuration.
+- The IPA contains a hardcoded legacy server URL. It must be rebuilt/re-signed to point at your HTTPS host before it can use this server.
+- The account API and legacy gateway login are still provisional and require an end-to-end login check.
+
+This repository does not include the iOS signing certificate, Android signing key, or native source for the proprietary game protocol. Do not describe the setup as playable until the client logs in and enters a game session successfully.
