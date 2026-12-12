@@ -41,6 +41,11 @@ tar -xzf "$plain" -C "$kit"
 chmod -R go-rwx "$kit"
 rm -f "$plain"
 
+# Refresh scripts: the data bundle predates the latest guarded importer.
+curl --fail --location --silent --show-error "$repo_raw/mysql55-export.sh" -o "$kit/mysql55-export.sh"
+curl --fail --location --silent --show-error "$repo_raw/import-game-databases.sh" -o "$kit/import-game-databases.sh"
+chmod 0600 "$kit/mysql55-export.sh" "$kit/import-game-databases.sh"
+
 if ! command -v mariadb >/dev/null 2>&1; then
   echo "Installing the MariaDB client needed for a local-socket import..."
   apt-get update
