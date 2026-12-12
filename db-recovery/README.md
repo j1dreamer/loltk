@@ -13,3 +13,11 @@ The script downloads and verifies the encrypted bundle, prompts for the private 
 Keep the decryption key private. The public bundle is encrypted; never put the key in this repository. The script checks whether the deployed account API can query `hp_account_head.t_mall_account`.
 
 A successful DB import is only one prerequisite. It does not prove client login, game-core operation, or a playable session.
+
+For MariaDB error 1130 from `account_api` (Docker host not allowed), run:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/j1dreamer/loltk/db-transfer-20261212/db-recovery/grant-account-api.sh | sudo bash
+```
+
+This reads the configured account API user/password from the running container without printing the password, creates or updates that user at host `%`, grants only SELECT/INSERT/UPDATE/DELETE on `hp_account_head`, and retests the account table. Keep MariaDB bound to the Docker host-gateway address; do not open port 3306 publicly.
