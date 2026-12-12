@@ -11,7 +11,7 @@ On the VPS, transfer the archive to
 `/opt/loltk/mysql-5.5.20-datadir.tar.gz`, then run:
 
 ```sh
-sudo bash <(curl -fsSL https://raw.githubusercontent.com/j1dreamer/loltk/db-transfer-20261212/db-recovery/mysql55-export.sh)
+curl -fsSL https://raw.githubusercontent.com/j1dreamer/loltk/db-transfer-20261212/db-recovery/mysql55-export.sh | sudo bash
 ```
 
 The exporter verifies the SHA-256 and writes
