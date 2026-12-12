@@ -1,8 +1,8 @@
 # Recover the game stored routines
 
 The public encrypted datadir bundle contains the source MySQL 5.5 system
-routine table and the four game schemas. The decryption key is provided in
-the private chat; it is not stored in this repository.
+routine table, InnoDB tablespace, and the four game schemas. The decryption
+key is provided in the private chat; it is not stored in this repository.
 
 Run on the VPS:
 

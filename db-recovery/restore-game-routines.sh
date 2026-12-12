@@ -4,14 +4,14 @@ set -Eeuo pipefail
 # Recover stored routines from the supplied MySQL 5.5.20 system table and
 # install only routines into the already-imported MariaDB game schemas.
 repo_raw="https://raw.githubusercontent.com/j1dreamer/loltk/db-transfer-20261212/db-recovery"
-encrypted_sha="24528bed24f9955f0a36f813f6b89a8e890e08d8626570d996726363bd1a92b6"
-archive_sha="019f18de685290fa3260f27fba2790c4b18e595d162dad664a2dc94a152c4fe7"
-base="/opt/loltk/db-recovery-routines"
-encrypted="$base/datadir.tar.gz.enc"
-archive="$base/datadir.tar.gz"
+encrypted_sha="022f8e5bdf0fc457f956166966a49d6e76eabd208c157650bc2d7dd1cf226e6c"
+archive_sha="b5b705bd820f4f77f4d78494ce3798dae365bcdd768d24c4773facd6b4e6f5e4"
+base="/opt/loltk/db-recovery-routines-full"
+encrypted="$base/datadir-full.tar.gz.enc"
+archive="$base/datadir-full.tar.gz"
 datadir="$base/data"
-sql="/opt/loltk/db-recovery/game-routines.sql"
-container="loltk-mysql55-routines"
+sql="/opt/loltk/db-recovery/game-routines-full.sql"
+container="loltk-mysql55-routines-full"
 image="mysql:5.5.62"
 schemas=(hp_account_head hp_game_head hp_log_head hp_gm_head)
 
@@ -23,10 +23,6 @@ for bin in curl sha256sum openssl tar docker mariadb sed grep wc; do
   command -v "$bin" >/dev/null 2>&1 || { echo "Missing dependency: $bin" >&2; exit 1; }
 done
 [[ ! -e "$base" ]] || { echo "Refusing to overwrite $base; move it aside before retrying." >&2; exit 1; }
-if docker container inspect "$container" >/dev/null 2>&1; then
-  echo "Container $container already exists; inspect it before retrying." >&2
-  exit 1
-fi
 if ! mariadb --protocol=socket -uroot -NBe 'SELECT 1' >/dev/null; then
   echo "Could not connect to MariaDB as root over the local socket." >&2
   exit 1
@@ -58,6 +54,15 @@ tar -xzf "$archive" -C "$base"
 chmod -R go-rwx "$base"
 
 echo "Starting an isolated MySQL 5.5 converter (no network access)..."
+# Remove the failed converter from the previous reduced bundle, if it is still
+# present. Its network is disabled and its datadir is a separate recovery copy.
+if docker container inspect loltk-mysql55-routines >/dev/null 2>&1; then
+  docker rm -f loltk-mysql55-routines >/dev/null
+fi
+if docker container inspect "$container" >/dev/null 2>&1; then
+  echo "Container $container already exists; inspect it before retrying." >&2
+  exit 1
+fi
 docker pull "$image"
 docker run -d --name "$container" --network none \
   -v "$datadir:/var/lib/mysql" "$image" --skip-grant-tables --skip-networking >/dev/null
@@ -88,7 +93,7 @@ fi
 echo "Routines recovered from the source:"
 cat "$base/routines.list"
 
-docker exec "$container" mysqldump -uroot --no-data --no-create-info \
+docker exec "$container" mysqldump -uroot --no-data --no-create-info --skip-lock-tables \
   --routines --skip-triggers --databases "${schemas[@]}" > "$sql.raw"
 if ! grep -Eqi 'PROCEDURE|FUNCTION' "$sql.raw"; then
   echo "The routine-only SQL export is empty; live DB was not changed." >&2
