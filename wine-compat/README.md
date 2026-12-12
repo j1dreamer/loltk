@@ -4,7 +4,7 @@ This runs the supplied Windows PE32 programs under Wine. It is a compatibility r
 
 ## Before installing the service
 
-Use a Debian or Ubuntu VPS with 32-bit Wine, `wineserver`, `xvfb-run`, `winetricks`, unixODBC and systemd installed. On Debian/Ubuntu, package names commonly include `wine`, `wine32:i386`, `winetricks`, `xvfb` and `unixodbc`; enable the i386 architecture before installing the 32-bit packages. The exact packages vary by distro release. The original package supplies the VC++ 2010 x86 runtime and MySQL Connector/ODBC 5.1 installer. A compatible MySQL/MariaDB instance with the game schemas is also required.
+Use a Debian or Ubuntu VPS with 32-bit Wine, `wineserver`, `xvfb-run`, unixODBC, `curl`, `xz-utils` and systemd installed. On Debian/Ubuntu, package names commonly include `wine`, `wine32:i386`, `xvfb`, `unixodbc` and `xz-utils`; enable the i386 architecture before installing the 32-bit packages. The exact packages vary by distro release. The original package supplies the VC++ 2010 x86 runtime and MySQL Connector/ODBC 5.1 installer. A compatible MySQL/MariaDB instance with the game schemas is also required.
 
 The archive has a MySQL 5.5-era data directory with MyISAM files, but no MySQL server binary or complete SQL dump. Do not copy this directory over a modern MariaDB data directory. Migrate a backup using a compatible old MySQL instance, export SQL, import it into the target database, then verify the schemas and tables before starting the game.
 
@@ -26,15 +26,13 @@ sudo bash /opt/loltk/wine-compat/install-linux.sh
 
 This creates a restricted `ttyx` service account, installs `/etc/ttyx/wine-core.env` and the systemd unit, and gives the service account ownership of `/opt/loltk/Server`. It checks that the five expected executables and component folders exist before changing ownership.
 
-The helper installs VC++ 2010 (using `winetricks`) and the supplied MySQL Connector/ODBC 5.1.5 driver into the service account's Wine prefix:
+The helper downloads and installs the Microsoft VC++ 2010 x86 redistributable directly, then installs the supplied MySQL Connector/ODBC 5.1.5 driver into the service account's Wine prefix:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/j1dreamer/loltk/db-transfer-20261212/wine-compat/install-odbc-driver.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/j1dreamer/loltk/db-transfer-20261212/wine-compat/install-odbc-driver-v3.sh | sudo bash
 ```
 
-The ODBC installer is the supplied 32-bit MySQL Connector/ODBC 5.1.5 MSI. The
-script verifies its SHA-256, installs it into the `ttyx` Wine prefix, and checks
-that the driver DLL is present. The example `.reg` file contains old root
+The ODBC installer reconstructs the supplied 32-bit MySQL Connector/ODBC 5.1.5 MSI and verifies its SHA-256. The script installs it into the `ttyx` Wine prefix and checks that its driver DLL is present. It avoids the stale VC++ checksum in old Winetricks catalogs. The example `.reg` file contains old root
 credentials and should not be imported as-is.
 
 After the game schemas and stored routines are present, configure a scoped
