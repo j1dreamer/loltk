@@ -112,6 +112,30 @@ function issueSession(PDO $db, string $username, string $center): string
     return $token;
 }
 
+function syncGameAccount(string $username, string $pushId): array
+{
+    $host = requiredEnv('GAME_DB_HOST');
+    $port = getenv('GAME_DB_PORT') ?: '3306';
+    $database = getenv('GAME_DB_NAME') ?: 'hp_account_head';
+    if (!preg_match('/\A[a-zA-Z0-9_]+\z/', $database) || !ctype_digit($port) || (int)$port < 1 || (int)$port > 65535) {
+        throw new RuntimeException('game database configuration unavailable');
+    }
+    $dsn = "mysql:host={$host};port={$port};dbname={$database};charset=utf8mb4";
+    $gameDb = new PDO($dsn, requiredEnv('GAME_DB_USER'), requiredEnv('GAME_DB_PASSWORD'), [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_EMULATE_PREPARES => false,
+        PDO::ATTR_TIMEOUT => 5,
+    ]);
+    $gameAccount = $username . '@@kt';
+    $gamePassword = bin2hex(random_bytes(16));
+    $sql = 'INSERT INTO t_mall_account (ACCOUNT, PASSWORD, POINT, BONUS, CREATETIME, DEVICEID)
+            VALUES (?, ?, 0, 0, NOW(), ?)
+            ON DUPLICATE KEY UPDATE PASSWORD = VALUES(PASSWORD), DEVICEID = VALUES(DEVICEID)';
+    $stmt = $gameDb->prepare($sql);
+    $stmt->execute([$gameAccount, md5($gamePassword), $pushId]);
+    return [$gameAccount, $gamePassword];
+}
+
 function handleLoginQuery(PDO $db): never
 {
     $userId = normalizeUser((string)($_GET['userId'] ?? ''));
@@ -140,39 +164,12 @@ function handleLoginQuery(PDO $db): never
     reply("error=0;{$gameAccount};{$gamePassword};\n");
 }
 
-function syncGameAccount(string $username, string $pushId): array
-{
-    $host = requiredEnv('GAME_DB_HOST');
-    $port = getenv('GAME_DB_PORT') ?: '3306';
-    $database = getenv('GAME_DB_NAME') ?: 'hp_account_head';
-    if (!preg_match('/\A[a-zA-Z0-9_]+\z/', $database) || !ctype_digit($port) || (int)$port < 1 || (int)$port > 65535) {
-        throw new RuntimeException('game database configuration unavailable');
-    }
-    $dsn = "mysql:host={$host};port={$port};dbname={$database};charset=utf8mb4";
-    $gameDb = new PDO($dsn, requiredEnv('GAME_DB_USER'), requiredEnv('GAME_DB_PASSWORD'), [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-        PDO::ATTR_EMULATE_PREPARES => false,
-        PDO::ATTR_TIMEOUT => 5,
-    ]);
-    $gameAccount = $username . '@@kt';
-    $gamePassword = bin2hex(random_bytes(16));
-    $sql = 'INSERT INTO t_mall_account (ACCOUNT, PASSWORD, POINT, BONUS, CREATETIME, DEVICEID)
-            VALUES (?, ?, 0, 0, NOW(), ?)
-            ON DUPLICATE KEY UPDATE PASSWORD = VALUES(PASSWORD), DEVICEID = VALUES(DEVICEID)';
-    $stmt = $gameDb->prepare($sql);
-    $stmt->execute([$gameAccount, md5($gamePassword), $pushId]);
-    return [$gameAccount, $gamePassword];
-}
-
 try {
     if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET') {
         errorReply(1, 405);
     }
     $requestPath = parse_url((string)($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
-    // Some FastCGI configurations expose the front controller path in REQUEST_URI.
-    // The legacy server-selection request is distinguishable by its userId/sid fields.
-    if ($requestPath === '/login_query.php'
-        || (isset($_GET['userId'], $_GET['sid']) && !isset($_GET['type']))) {
+    if ($requestPath === '/login_query.php' || $requestPath === '/game_api/login_query.php') {
         handleLoginQuery(openAuthDb());
     }
 
