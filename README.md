@@ -18,7 +18,7 @@ This repository does not port or run that core. It only builds the discovery HTT
 
 `native-prototype/` is a C++20 HTTP bootstrap service only. It serves health, server-list XML, notice text, and an empty patch manifest. It does not implement the proprietary game protocol. See `native-prototype/PROTOCOL-STATUS.md` for evidence and the missing inputs for a clean-room gateway.
 
-`backend/deploy.sh` is a curl-able VPS installer for the HTTP/account containers. It does not install the private game core or provide a playable game by itself.
+Start with [`backend/README.md`](backend/README.md) for the HTTP/API deployment command. Then follow [`wine-compat/README.md`](wine-compat/README.md) to install the private core under Wine and its systemd unit. These are separate stages because the game archive and DB files contain private binaries and player data and are intentionally excluded from GitHub.
 
 `wine-compat/` is an optional Linux-hosted compatibility runner for the supplied Windows PE32 core. It is not a native port and is not verified in this VM; Wine, the VC++ 2010 runtime, MySQL ODBC 5.1, and a compatible database are still required.
 
