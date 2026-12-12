@@ -13,10 +13,6 @@ for bin in runuser getent winetricks xvfb-run wine systemctl; do
   command -v "$bin" >/dev/null 2>&1 || { echo "Missing dependency: $bin" >&2; exit 1; }
 done
 getent passwd "$service_user" >/dev/null || { echo "Missing service user ttyx." >&2; exit 1; }
-if [[ -r "$env_file" ]]; then
-  configured_prefix="$(sed -n 's/^WINEPREFIX=//p' "$env_file" | head -n1 | tr -d '"'"'\'')"
-  [[ -z "$configured_prefix" ]] || wine_prefix="$configured_prefix"
-fi
 [[ -d /opt/loltk/Server ]] || { echo "Missing /opt/loltk/Server." >&2; exit 1; }
 install -d -o "$service_user" -g "$service_user" /var/lib/ttyx-wine "$wine_prefix"
 
