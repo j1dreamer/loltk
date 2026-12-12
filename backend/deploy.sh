@@ -90,7 +90,7 @@ elif [[ -f "$install_dir/backend/.env.example" ]]; then
   install -m 0600 "$install_dir/backend/.env.example" "$install_dir/backend/.env"
   echo "Created ${install_dir}/backend/.env. Edit database credentials and PUBLIC_BASE_URL, then rerun:"
   echo "  sudoedit ${install_dir}/backend/.env"
-  echo "  sudo bash ${install_dir}/deploy.sh"
+  echo "  sudo bash ${install_dir}/backend/deploy.sh"
   exit 0
 fi
 
