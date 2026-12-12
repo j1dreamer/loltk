@@ -44,48 +44,55 @@ trap 'rm -rf "$tmp"' EXIT
 probe="$tmp/test-odbc.vbs"
 cat > "$probe" <<VBS
 On Error Resume Next
-Dim cn, rs, state, nativeError
-Set cn = CreateObject("ADODB.Connection")
-If Err.Number <> 0 Then
-  WScript.Echo "FAIL: ADODB.Connection is unavailable in this Wine prefix."
-  WScript.Quit 10
-End If
-cn.ConnectionTimeout = 10
-cn.Open "Provider=MSDASQL.1;DSN=hp_game_head;UID=$DB_USER;PWD=$DB_PASSWORD;"
-If Err.Number <> 0 Then
-  state = "unknown"
-  nativeError = 0
-  If cn.Errors.Count > 0 Then
-    state = cn.Errors(0).SQLState
-    nativeError = cn.Errors(0).NativeError
+Dim cn, rs, state, nativeError, dsn, dsns
+dsns = Array("hp_account_head", "hp_game_head", "hp_log_head", "hp_gm_head", "hp_mall_head")
+For Each dsn In dsns
+  Set cn = CreateObject("ADODB.Connection")
+  If Err.Number <> 0 Then
+    WScript.Echo "FAIL: ADODB.Connection is unavailable in this Wine prefix."
+    WScript.Quit 10
   End If
-  WScript.Echo "FAIL: ODBC connect; SQLSTATE=" & state & " native=" & nativeError
-  WScript.Quit 11
-End If
-Set rs = cn.Execute("SELECT 1")
-If Err.Number <> 0 Then
-  WScript.Echo "FAIL: SELECT 1 through hp_game_head failed."
-  WScript.Quit 12
-End If
-If CStr(rs.Fields(0).Value) <> "1" Then
-  WScript.Echo "FAIL: SELECT 1 returned an unexpected value."
-  WScript.Quit 13
-End If
-rs.Close
-Set rs = cn.Execute("SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA='hp_game_head' AND TABLE_NAME='t_guild'")
-If Err.Number <> 0 Then
-  WScript.Echo "FAIL: Could not query the hp_game_head table catalog."
-  WScript.Quit 14
-End If
-If CStr(rs.Fields(0).Value) <> "1" Then
-  WScript.Echo "FAIL: hp_game_head.t_guild is missing."
-  WScript.Quit 15
-End If
-rs.Close
-cn.Close
-WScript.Echo "PASS: ODBC connection, SELECT 1, and t_guild checks succeeded."
-WScript.Quit 0
-VBS
+  cn.ConnectionTimeout = 10
+  Err.Clear
+  cn.Open "Provider=MSDASQL.1;DSN=" & dsn & ";UID=$DB_USER;PWD=$DB_PASSWORD;"
+  If Err.Number <> 0 Then
+    state = "unknown"
+    nativeError = 0
+    If cn.Errors.Count > 0 Then
+      state = cn.Errors(0).SQLState
+      nativeError = cn.Errors(0).NativeError
+    End If
+    WScript.Echo "FAIL: ODBC connect for " & dsn & "; SQLSTATE=" & state & " native=" & nativeError
+    WScript.Quit 11
+  End If
+  Err.Clear
+  Set rs = cn.Execute("SELECT 1")
+  If Err.Number <> 0 Then
+    WScript.Echo "FAIL: SELECT 1 through " & dsn & " failed."
+    WScript.Quit 12
+  End If
+  If CStr(rs.Fields(0).Value) <> "1" Then
+    WScript.Echo "FAIL: SELECT 1 through " & dsn & " returned an unexpected value."
+    WScript.Quit 13
+  End If
+  rs.Close
+  If dsn = "hp_game_head" Then
+    Err.Clear
+    Set rs = cn.Execute("SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA='hp_game_head' AND TABLE_NAME='t_guild'")
+    If Err.Number <> 0 Then
+      WScript.Echo "FAIL: Could not query the hp_game_head table catalog."
+      WScript.Quit 14
+    End If
+    If CStr(rs.Fields(0).Value) <> "1" Then
+      WScript.Echo "FAIL: hp_game_head.t_guild is missing."
+      WScript.Quit 15
+    End If
+    rs.Close
+  End If
+  cn.Close
+Next
+WScript.Echo "PASS: all five ODBC DSNs, SELECT 1, and t_guild checks succeeded."
+WScript.Quit 0VBS
 chown "$service_user:$service_user" "$probe"
 chmod 0600 "$probe"
 
