@@ -65,18 +65,52 @@ bash "$download_dir/configure-core-db.sh"
 echo "Re-registering Wine ODBC with the rotated credential and starting the core..."
 bash "$download_dir/configure-wine-odbc-dsns-v3.sh"
 
-if ! systemctl is-active --quiet "$service"; then
-  echo "$service did not remain active after the restart." >&2
-  exit 1
-fi
+echo "Waiting up to 45 seconds for the game gateway to listen on port 8902..."
+listeners=""
+gateway_ready=0
+for ((attempt=1; attempt<=45; attempt++)); do
+  listeners="$(ss -ltnp)"
+  if printf '%s\n' "$listeners" | grep -Eq '(^|[[:space:]])[^[:space:]]*:8902[[:space:]]'; then
+    gateway_ready=1
+    break
+  fi
+  if ! systemctl is-active --quiet "$service"; then
+    break
+  fi
+  sleep 1
+done
 
-echo "Core service is active. Current game gateway listeners:"
-listeners="$(ss -ltnp)"
+echo "Current core listeners:"
 printf '%s\n' "$listeners" | grep -E ':(8902|8400|8405|8407)\b' || true
-if ! printf '%s\n' "$listeners" | grep -Eq '(^|[[:space:]])[^[:space:]]*:8902[[:space:]]'; then
-  echo "Game gateway port 8902 is not listening; see the sanitized component errors below." >&2
+if [[ "$gateway_ready" -ne 1 ]]; then
+  echo "Gateway 8902 did not start. Capturing sanitized service/component diagnostics:" >&2
+  systemctl show "$service" -p ActiveState -p SubState -p ExecMainStatus -p NRestarts >&2 || true
+  journalctl -u "$service" --since '5 minutes ago' --no-pager 2>/dev/null \
+    | grep -Ei 'failed|error|exited|restart|wine:' | tail -n 25 \
+    | sed -E 's/(password\()[^)]*/\1[REDACTED]/Ig; s/((PWD|PASSWORD)=)[^;[:space:]]+/\1[REDACTED]/Ig' >&2 || true
+  for component in servermanager servermail servergateway serverbattle serverlog; do
+    log_dir="/opt/loltk/Server/$component/log"
+    latest="$(find "$log_dir" -maxdepth 1 -type f -name '*.log' -printf '%T@ %p\n' 2>/dev/null | sort -nr | head -n1 | cut -d' ' -f2- || true)"
+    if [[ -n "$latest" ]]; then
+      errors="$(grep -Ei '(<Error>|\[Error\]|wine:.*(err:|unimplemented)|exited during startup|failed)' "$latest" | tail -n 12 || true)"
+      if [[ -n "$errors" ]]; then
+        echo "=== $component errors ===" >&2
+        printf '%s\n' "$errors" | sed -E 's/(password\()[^)]*/\1[REDACTED]/Ig; s/((PWD|PASSWORD)=)[^;[:space:]]+/\1[REDACTED]/Ig' >&2
+      fi
+    fi
+  done
+  for log in /var/log/ttyx-wine/*.log; do
+    [[ -f "$log" ]] || continue
+    errors="$(grep -Ei 'wine:.*(err:|unimplemented|failed)|exited during startup|failed' "$log" | tail -n 8 || true)"
+    if [[ -n "$errors" ]]; then
+      echo "=== $(basename "$log") ===" >&2
+      printf '%s\n' "$errors" | sed -E 's/(password\()[^)]*/\1[REDACTED]/Ig; s/((PWD|PASSWORD)=)[^;[:space:]]+/\1[REDACTED]/Ig' >&2
+    fi
+  done
+  echo "Core is not ready for a client session; deployment validation failed." >&2
   exit 1
 fi
+echo "Game gateway is listening."
 
 sleep 10
 active_since="$(systemctl show -p ActiveEnterTimestamp --value "$service")"
