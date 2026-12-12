@@ -2,6 +2,8 @@
 
 This PHP 8.3/PDO service is a provisional replacement for the supplied PHP 5 `account_server.php` route with a local account store and synchronizes a generated game password into `hp_account_head.t_mall_account`. It implements observed route names: `rand_request`, `request_regist`, `regist`, `login`, `session_check`, and `modify_pwd`.
 
+The server-selection `/login_query.php` endpoint accepts `sid`, `userId`, and `centerType` from a session issued by the local `rand_request` flow, checks the stored session and account, then returns the game account/password shape observed in the supplied legacy PHP helper. It does not validate third-party OpenID/platform tokens such as the old `iiapple` provider; those require that provider's valid service credentials or a client flow using the local session.
+
 The historical PHP wrapper delegated account operations to an external OpenID system and called a missing `update_password_to_db_gmc` function. This service is a clean local replacement, not a proven wire-compatible port. The game account name follows the observed `user@@kt` convention. The legacy core stores an MD5 of a random game password in `t_mall_account`; modern account passwords are stored as password hashes in a private SQLite volume.
 
 ## Deploy on a VPS
