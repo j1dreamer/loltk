@@ -39,7 +39,7 @@ fi
 
 echo "This will create four game schemas on the local MariaDB server and import their bundled records:"
 printf '  %s\n' "${schemas[@]}"
-read -r -p 'Type IMPORT GAME DATA to continue: ' answer
+read -r -p 'Type IMPORT GAME DATA to continue: ' answer </dev/tty
 [[ "$answer" == 'IMPORT GAME DATA' ]] || { echo "Cancelled; no database was changed."; exit 1; }
 
 echo "Importing..."
