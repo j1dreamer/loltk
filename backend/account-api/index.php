@@ -23,6 +23,26 @@ function jsonReply(array $payload, int $status = 200): never
         echo '{"status":500,"msg":"Server error"}';
         exit;
     }
+    if (!empty($GLOBALS['auth_json_response'])) {
+        $path = (string)($GLOBALS['auth_request_path'] ?? '');
+        $action = strtolower((string)($_GET['action'] ?? $_GET['type'] ?? ''));
+        $action = preg_replace('/[^a-z0-9_-]/', '', $action) ?? '';
+        $statusValue = $payload['status'] ?? 'missing';
+        $statusText = is_scalar($statusValue) ? (string)$statusValue : get_debug_type($statusValue);
+        $userId = $payload['userId'] ?? '';
+        $sid = $payload['sid'] ?? '';
+        $msg = $payload['msg'] ?? '';
+        error_log(sprintf(
+            'TTYX auth response path=%s action=%s status=%s keys=%s userId_len=%d sid_len=%d msg_len=%d',
+            $path,
+            $action,
+            $statusText,
+            implode(',', array_keys($payload)),
+            is_string($userId) ? strlen($userId) : 0,
+            is_string($sid) ? strlen($sid) : 0,
+            is_string($msg) ? strlen($msg) : 0
+        ));
+    }
     echo $body;
     exit;
 }
@@ -196,6 +216,7 @@ try {
         '/gateway/auth.php',
     ], true);
     $GLOBALS['auth_json_response'] = $authJsonRoute;
+    $GLOBALS['auth_request_path'] = $requestPath;
     if ($authJsonRoute) {
         header('Content-Type: application/json; charset=utf-8');
     }
