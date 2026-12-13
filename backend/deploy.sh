@@ -105,6 +105,20 @@ docker compose --env-file .env up -d --build
 docker compose --env-file .env up -d --force-recreate nginx game_http
 echo "Game HTTP health check:"
 curl --fail --silent --show-error http://127.0.0.1:8089/healthz
+echo "Verifying the iOS extra-login route:"
+extra_status="$(curl --silent --show-error --max-time 10 --output "$tmp/extra-response" --write-out '%{http_code}' --get \
+  --data-urlencode '__form__=app_client' \
+  --data-urlencode 'sid=smoke-invalid-session' \
+  --data-urlencode 'userId=smoke' \
+  --data-urlencode 'centerType=dev' \
+  --data-urlencode 'version=2.4.52' \
+  http://127.0.0.1:8088/login_query_extra.php)"
+if [[ "$extra_status" != "200" || "$(cat "$tmp/extra-response")" != "error=2;" ]]; then
+  echo "FAIL iOS extra-login route: HTTP $extra_status, unexpected handler response" >&2
+  exit 1
+fi
+echo "PASS iOS extra-login route: request reached PHP and rejected the dummy session"
+
 expected_http_base="$(docker compose --env-file .env config --format json | python3 -c 'import json,sys; e=json.load(sys.stdin)["services"]["route_api"]["environment"]; print(e.get("GAME_HTTP_BASE_URL") or "http://" + e["GAME_HOST"] + ":8089")')"
 echo "Verifying HEAD and GET for the complete client update chain:"
 EXPECTED_GAME_HTTP_BASE="$expected_http_base" bash "$install_dir/backend/verify-client-bootstrap.sh" http://127.0.0.1:8089
