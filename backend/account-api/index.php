@@ -13,8 +13,31 @@ function reply(string $body, int $status = 200): never
     exit;
 }
 
+function jsonReply(array $payload, int $status = 200): never
+{
+    http_response_code($status);
+    header('Content-Type: application/json; charset=utf-8');
+    $body = json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+    if ($body === false) {
+        http_response_code(500);
+        echo '{"status":500,"msg":"Server error"}';
+        exit;
+    }
+    echo $body;
+    exit;
+}
+
 function errorReply(int $code, int $status = 200): never
 {
+    if (!empty($GLOBALS['auth_json_response'])) {
+        $messages = [
+            1 => 'Invalid request',
+            2 => 'Invalid credentials or session',
+            3 => 'Account registration failed',
+            4 => 'Too many requests',
+        ];
+        jsonReply(['status' => $code, 'msg' => $messages[$code] ?? 'Request failed'], $status);
+    }
     reply("error={$code};\n", $status);
 }
 
@@ -165,11 +188,21 @@ function handleLoginQuery(PDO $db): never
 }
 
 try {
+    $requestPath = parse_url((string)($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
+    $authJsonRoute = in_array($requestPath, [
+        '/auth.php',
+        '/game_api/auth.php',
+        '/loginproxy/auth.php',
+        '/gateway/auth.php',
+    ], true);
+    $GLOBALS['auth_json_response'] = $authJsonRoute;
+    if ($authJsonRoute) {
+        header('Content-Type: application/json; charset=utf-8');
+    }
     if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET') {
         errorReply(1, 405);
     }
-    $requestPath = parse_url((string)($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
-    if ($requestPath === '/auth.php' || $requestPath === '/game_api/auth.php') {
+    if ($authJsonRoute) {
         // The bundled iOS login UI uses the older action/user/pass query form.
         // Normalize it into the account API's type/user/pwd form before dispatch.
         if (!isset($_GET['type']) && isset($_GET['action'])) {
@@ -225,6 +258,10 @@ try {
         if (!createAccount($db, $username, $password)) {
             errorReply(3);
         }
+        if (!empty($GLOBALS['auth_json_response'])) {
+            $sid = issueSession($db, $username, $center);
+            jsonReply(['status' => 0, 'msg' => '', 'userId' => $username, 'sid' => $sid]);
+        }
         reply("error=0;\n");
     }
 
@@ -260,6 +297,10 @@ try {
         if (!is_string($hash) || !password_verify($password, $hash)) {
             errorReply(2);
         }
+        if (!empty($GLOBALS['auth_json_response'])) {
+            $sid = issueSession($db, $username, $center);
+            jsonReply(['status' => 0, 'msg' => '', 'userId' => $username, 'sid' => $sid]);
+        }
         $pushId = substr((string)($_GET['pushId'] ?? ''), 0, 128);
         [$gameAccount, $gamePassword] = syncGameAccount($username, $pushId);
         reply("error=0;{$gameAccount};{$gamePassword};\n");
@@ -291,5 +332,8 @@ try {
     errorReply(1, 404);
 } catch (Throwable $e) {
     error_log('TTYX account endpoint failed: ' . get_class($e));
+    if (!empty($GLOBALS['auth_json_response'])) {
+        jsonReply(['status' => 500, 'msg' => 'Service unavailable'], 503);
+    }
     reply("error=2;return_msg=service unavailable;\n", 503);
 }
