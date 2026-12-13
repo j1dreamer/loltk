@@ -207,6 +207,33 @@ function handleLoginQuery(PDO $db): never
     reply("error=0;{$gameAccount};{$gamePassword};\n");
 }
 
+
+function handleExtraQuery(PDO $db): never
+{
+    $userId = normalizeUser((string)($_GET['userId'] ?? ''));
+    $sid = (string)($_GET['sid'] ?? '');
+    $center = strtolower((string)($_GET['centerType'] ?? ''));
+    if ($userId === null || $sid === '' || strlen($sid) > 256 || !validCenter($center)) {
+        errorReply(1);
+    }
+    if (($_GET['__form__'] ?? '') !== 'app_client') {
+        errorReply(1);
+    }
+
+    rateLimit($db, 'login_query_extra');
+    $stmt = $db->prepare('SELECT username FROM auth_sessions
+        WHERE token_hash = ? AND username = ? AND center_type = ? AND expires_at >= ?');
+    $stmt->execute([hash('sha256', $sid), $userId, $center, time()]);
+    $sessionUser = $stmt->fetchColumn();
+    if (!is_string($sessionUser) || !hash_equals($sessionUser, $userId)) {
+        errorReply(2);
+    }
+
+    // No optional client extra-info entries are configured on this server.
+    // An empty 200 response means "no additions" without blocking login.
+    reply('', 200);
+}
+
 try {
     $requestPath = parse_url((string)($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
     $authJsonRoute = in_array($requestPath, [
@@ -239,6 +266,9 @@ try {
         if (!isset($_GET['centerType'])) {
             $_GET['centerType'] = 'dev';
         }
+    }
+    if ($requestPath === '/login_query_extra.php' || $requestPath === '/game_api/login_query_extra.php') {
+        handleExtraQuery(openAuthDb());
     }
     if ($requestPath === '/login_query.php' || $requestPath === '/game_api/login_query.php') {
         handleLoginQuery(openAuthDb());
